@@ -1,0 +1,56 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ROUND-72\\M_06_MVC\\Projects\\CampusFind\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\projects\\campusfind\\campusfind\\.gitignore||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\.gitignore||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\projects\\campusfind\\campusfind\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\Projects\\CampusFind\\CampusFind\\Startup.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Startup.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\Projects\\CampusFind\\CampusFind\\Startup.cs",
+              "RelativeToolTip": "CampusFind\\Startup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T19:37:40.287Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": ".gitignore",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\Projects\\CampusFind\\CampusFind\\.gitignore",
+              "RelativeDocumentMoniker": "CampusFind\\.gitignore",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\Projects\\CampusFind\\CampusFind\\.gitignore",
+              "RelativeToolTip": "CampusFind\\.gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-27T19:48:27.048Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
