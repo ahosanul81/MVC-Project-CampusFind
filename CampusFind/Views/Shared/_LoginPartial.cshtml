@@ -1,22 +1,40 @@
 ﻿@using Microsoft.AspNet.Identity
 @if (Request.IsAuthenticated)
 {
-    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-flex align-items-center" }))
     {
-    @Html.AntiForgeryToken()
+        @Html.AntiForgeryToken()
 
-    <ul class="navbar-nav navbar-right">
-        <li>
-            @Html.ActionLink("Hello " + User.Identity.GetUserName() + "!", "Index", "Manage", routeValues: null, htmlAttributes: new { title = "Manage", @class="nav-link" })
-        </li>
-        <li><a class="nav-link" href="javascript:document.getElementById('logoutForm').submit()">Log off</a></li>
-    </ul>
+        <ul class="navbar-nav flex-row align-items-center gap-2 mb-0">
+            <li class="nav-item">
+                @Html.ActionLink("Hello " + User.Identity.GetUserName() + "!", "Index", "Manage", routeValues: null,
+                    htmlAttributes: new { title = "Manage", @class = "nav-link text-white px-3 py-1 rounded-pill" })
+            </li>
+            <li class="nav-item">
+                <a class="btn btn-sm bg-purple-subtle text-dark border border-2 border-purple rounded-pill px-3 fw-semibold cf-auth-btn"
+                   href="javascript:document.getElementById('logoutForm').submit()">Log off</a>
+            </li>
+        </ul>
     }
 }
 else
 {
-    <ul class="navbar-nav navbar-right">
-        <li>@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink", @class="nav-link" })</li>
-        <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink", @class="nav-link" })</li>
+    <ul class="navbar-nav flex-row align-items-center gap-2 mb-0">
+        <li class="nav-item">
+            @Html.ActionLink("Register", "Register", "Account", routeValues: null,
+                htmlAttributes: new
+                {
+                    id = "registerLink",
+                    @class = "btn btn-sm bg-purple-subtle text-dark border border-2 border-purple rounded-pill px-3 fw-semibold cf-auth-btn"
+                })
+        </li>
+        <li class="nav-item">
+            @Html.ActionLink("Log in", "Login", "Account", routeValues: null,
+                htmlAttributes: new
+                {
+                    id = "loginLink",
+                    @class = "btn btn-sm bg-purple text-white border border-2 border-purple-subtle rounded-pill px-3 fw-semibold cf-auth-btn"
+                })
+        </li>
     </ul>
 }

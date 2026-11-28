@@ -9,28 +9,159 @@
 
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-transparent fixed-top py-3">
         <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+
+            @Html.ActionLink("CampusFind", "Index", "Home", new { area = "" },
+                new { @class = "navbar-brand fw-bold fs-4 text-decoration-none text-white" })
+
+            <button type="button" class="navbar-toggler border-0 bg-purple"
+                    data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex  justify-content-between">
+                <ul class="navbar-nav flex-grow-1 gap-1">
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Home", "Index", "Home", new { area = "" },
+                            new { @class = "nav-link rounded-pill px-3 text-white" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Lost Items", "Index", "LostItems", new { area = "" },
+                            new { @class = "nav-link rounded-pill px-3 text-white" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Found Items", "Index", "FoundItems", new { area = "" },
+                            new { @class = "nav-link rounded-pill px-3 text-white" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Sports", "Index", "Sports", new { area = "" },
+                            new { @class = "nav-link rounded-pill px-3 text-white" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("About", "About", "Home", new { area = "" },
+                            new { @class = "nav-link rounded-pill px-3 text-white" })
+                    </li>
+
                 </ul>
-                 @Html.Partial("_LoginPartial")
+
+                <div class="d-flex align-items-center gap-2 mt-2 mt-sm-0">
+                    @Html.Partial("_LoginPartial")
+                </div>
             </div>
         </div>
     </nav>
-    <div class="container body-content">
+    <div class="">
         @RenderBody()
         <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="bg-dark text-light border-top border-purple pt-5 pb-4 mt-auto">
+            <div class="container">
+                <div class="row g-4 pb-4">
+                    <!-- Brand & Campus Mission -->
+                    <div class="col-12 col-lg-4">
+                        <a href="@Url.Action("Index", "Home")" class="d-inline-flex align-items-center text-decoration-none text-white fw-bold fs-4 mb-3">
+                            <span class="bg-purple text-white rounded-3 d-inline-flex align-items-center justify-content-center me-2 px-2 py-1">
+                                <i class="fa-solid fa-magnifying-glass-location fs-6"></i>
+                            </span>
+                            CampusFind
+                        </a>
+                        <p class="text-white-50 small mb-3 pe-lg-4">
+                            The central lost &amp; found hub for students and faculty. Report misplaced essentials, browse found items, and reunite safely across campus.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="@Url.Action("ReportLost", "Items")" class="btn btn-sm bg-purple text-white border border-purple-subtle rounded-pill px-3 fw-semibold cf-auth-btn">
+                                <i class="fa-solid fa-plus me-1"></i> Report Item
+                            </a>
+                            <a href="@Url.Action("Index", "Items")" class="btn btn-sm bg-purple-subtle text-dark border border-purple rounded-pill px-3 fw-semibold cf-auth-btn">
+                                Browse All
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Navigation -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <h6 class="text-white fw-bold text-uppercase small mb-3">Explore</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+                            <li>
+                                <a href="@Url.Action("Index", "Home")" class="text-white-50 text-decoration-none cf-footer-link">Home</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Index", "Items", new { type = "Lost" })" class="text-white-50 text-decoration-none cf-footer-link">Lost Items</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Index", "Items", new { type = "Found" })" class="text-white-50 text-decoration-none cf-footer-link">Found Items</a>
+                            </li>
+                            <li>
+                                <a href="#how-it-works" class="text-white-50 text-decoration-none cf-footer-link">How It Works</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Campus Hubs -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <h6 class="text-white fw-bold text-uppercase small mb-3">Handover Hubs</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-2 small text-white-50 mb-0">
+                            <li>
+                                <i class="fa-solid fa-location-dot text-purple me-2"></i>Student Union Front Desk
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-location-dot text-purple me-2"></i>Central Library, 1st Floor
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-location-dot text-purple me-2"></i>Campus Security Office
+                            </li>
+                            <li>
+                                <i class="fa-regular fa-clock text-purple me-2"></i>Sun – Thu: 8:00 AM – 8:00 PM
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support & Contact -->
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <h6 class="text-white fw-bold text-uppercase small mb-3">Need Help?</h6>
+                        <p class="text-white-50 small mb-2">
+                            Found an ID card or high-value item? Drop it off at any campus handover hub or reach out directly.
+                        </p>
+                        <div class="small text-white-50 mb-3">
+                            <i class="fa-regular fa-envelope text-purple me-2"></i>support@campusfind.edu
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="#" aria-label="Facebook" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="#" aria-label="Instagram" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="#" aria-label="GitHub" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Copyright Bar -->
+                <div class="border-top border-purple border-opacity-50 pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-white-50">
+                    <div>
+                        &copy; @DateTime.Now.Year <span class="text-white fw-semibold">CampusFind</span>. Built for a safer, connected campus.
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50 text-decoration-none cf-footer-link">Privacy Policy</a>
+                        <a href="#" class="text-white-50 text-decoration-none cf-footer-link">Safety Guidelines</a>
+                        <a href="#" class="text-white-50 text-decoration-none cf-footer-link">Terms</a>
+                    </div>
+                </div>
+            </div>
         </footer>
     </div>
 
