@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace ESAD_CS_R72_M_06_MVC_D014.Models
+namespace CampusFind.Models
 {
     public class Color
     {

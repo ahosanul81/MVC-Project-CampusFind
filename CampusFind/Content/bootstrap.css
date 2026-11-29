@@ -7663,6 +7663,13 @@ textarea.form-control-lg {
 .mt-5 {
   margin-top: 3rem !important;
 }
+.mt-6 {
+  margin-top: 9rem !important;
+}
+.mt-7 {
+  margin-top: 12rem !important;
+}
+
 
 .mt-auto {
   margin-top: auto !important;
@@ -8256,6 +8263,11 @@ textarea.form-control-lg {
 
 .bg-gradient {
   background-image: var(--bs-gradient) !important;
+}
+
+/* custom bg*/
+.bg-purple {
+    background-color: rgba(124, 58, 237, 1) !important;
 }
 
 .user-select-all {
@@ -10874,5 +10886,41 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+
+
+/*nav css*/
+
+.hero-section {
+    background: linear-gradient( to bottom, #12091f 0%, #24103d 35%, #462078 70%, #6b35a5 100% );
+    border-bottom: 1px solid rgba(196, 162, 255, 0.3);
+}
+
+.text-purple {
+    color: #c4a2ff !important;
+}
+
+.bg-purple {
+    background-color: #7c3aed !important;
+}
+
+.bg-purple-subtle {
+    background-color: #f0e7ff !important;
+}
+
+.border-purple {
+    border-color: #a78bfa !important;
+}
+
+.hero-search-btn {
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+    .hero-search-btn:hover {
+        background-color: #6d28d9;
+        color: white;
+    }
 
 /*# sourceMappingURL=bootstrap.css.map */

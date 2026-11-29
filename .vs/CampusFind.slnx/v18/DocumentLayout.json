@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\lostitem\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\lostitem\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\controllers\\lostitemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\controllers\\lostitemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\lostitem\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\lostitem\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -15,12 +23,48 @@
       "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|D:\\ROUND-72\\M_06_MVC\\CampusFind\\campusfind\\.gitignore||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\.gitignore||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\lostitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\lostitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|D:\\ROUND-72\\M_06_MVC\\CampusFind\\campusfind\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\campusfinddbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\campusfinddbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\founditem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\founditem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\itemcolor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\itemcolor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\content\\bootstrap.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\content\\bootstrap.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|d:\\round-72\\m_06_mvc\\campusfind\\campusfind\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D34237A9-D71F-46BC-8A18-F163AAA75AF1}|CampusFind\\CampusFind.csproj|solutionrelative:campusfind\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,33 +74,23 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "_LoginPartial.cshtml",
-              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
-              "RelativeDocumentMoniker": "CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
-              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
-              "RelativeToolTip": "CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
-              "ViewState": "AgIAABYAAAAAAAAAAAAYwCMAAABQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-28T19:34:27.696Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "CampusFind\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "CampusFind\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAJsAAAAAAAAAAAAYwKwAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\LostItem\\Create.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\LostItem\\Create.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\LostItem\\Create.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\LostItem\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-28T19:33:54.972Z",
+              "WhenOpened": "2026-11-29T18:59:29.315Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -64,40 +98,209 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "CampusFind\\Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "CampusFind\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAHoBAAAAAAAAAAAYwIsBAAABAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\LostItem\\Index.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\LostItem\\Index.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\LostItem\\Index.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\LostItem\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-28T19:33:41.741Z",
+              "WhenOpened": "2026-11-29T18:37:14.596Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LostItemController.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Controllers\\LostItemController.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Controllers\\LostItemController.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Controllers\\LostItemController.cs",
+              "RelativeToolTip": "CampusFind\\Controllers\\LostItemController.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAgwI8AAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T18:32:53.211Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IdentityModels.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\IdentityModels.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\IdentityModels.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\IdentityModels.cs",
+              "RelativeToolTip": "CampusFind\\Models\\IdentityModels.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwBsAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:22:59.918Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FoundItem.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\FoundItem.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\FoundItem.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\FoundItem.cs",
+              "RelativeToolTip": "CampusFind\\Models\\FoundItem.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAIBAwCwAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:15:21.579Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ItemColor.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\ItemColor.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\ItemColor.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\ItemColor.cs",
+              "RelativeToolTip": "CampusFind\\Models\\ItemColor.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:14:20.183Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LostItem.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\LostItem.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\LostItem.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\LostItem.cs",
+              "RelativeToolTip": "CampusFind\\Models\\LostItem.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:11:49.794Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\Category.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\Category.cs",
+              "RelativeToolTip": "CampusFind\\Models\\Category.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAzwA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:11:20.459Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CampusFindDbContext.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\CampusFindDbContext.cs",
+              "RelativeDocumentMoniker": "CampusFind\\Models\\CampusFindDbContext.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Models\\CampusFindDbContext.cs",
+              "RelativeToolTip": "CampusFind\\Models\\CampusFindDbContext.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAA0wB4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T17:10:21.44Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "bootstrap.css",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Content\\bootstrap.css",
+              "RelativeDocumentMoniker": "CampusFind\\Content\\bootstrap.css",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Content\\bootstrap.css",
+              "RelativeToolTip": "CampusFind\\Content\\bootstrap.css",
+              "ViewState": "AgIAAOIdAAAAAAAAAAAlwPcdAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-29T16:51:16.862Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-29T16:41:10.731Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAgAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-29T16:25:22.229Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BundleConfig.cs",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\App_Start\\BundleConfig.cs",
+              "RelativeDocumentMoniker": "CampusFind\\App_Start\\BundleConfig.cs",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\App_Start\\BundleConfig.cs",
+              "RelativeToolTip": "CampusFind\\App_Start\\BundleConfig.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAADwvxoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:21:43.741Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Site.css",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Content\\Site.css",
+              "RelativeDocumentMoniker": "CampusFind\\Content\\Site.css",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Content\\Site.css",
+              "RelativeToolTip": "CampusFind\\Content\\Site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-29T16:19:38.042Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Startup.cs",
-              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Startup.cs",
-              "RelativeDocumentMoniker": "CampusFind\\Startup.cs",
-              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Startup.cs",
-              "RelativeToolTip": "CampusFind\\Startup.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T19:37:40.287Z",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-29T16:03:40.802Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": ".gitignore",
-              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\.gitignore",
-              "RelativeDocumentMoniker": "CampusFind\\.gitignore",
-              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\.gitignore",
-              "RelativeToolTip": "CampusFind\\.gitignore",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-27T19:48:27.048Z",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CampusFind\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\ROUND-72\\M_06_MVC\\CampusFind\\CampusFind\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CampusFind\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAACYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-29T15:59:04.773Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

@@ -1,0 +1,239 @@
+﻿@model IEnumerable<CampusFind.Models.LostItem>
+@using CampusFind.Models
+
+@{
+    ViewBag.Title = "Lost Items";
+    ViewBag.NavBg = "bg-purple";
+    string selectedSearch = Request.QueryString["search"] ?? "";
+    string selectedCategory = Request.QueryString["categoryId"] ?? "";
+    string selectedStatus = Request.QueryString["status"] ?? "";
+    string selectedSort = Request.QueryString["sort"] ?? "newest";
+}
+
+<main class="container py-5 mt-4">
+
+    <!-- Top Header & Add Button -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-light-purple">
+        <div>
+            <span class="badge bg-light-purple text-purple border border-light-purple rounded-pill px-3 py-1 mb-2 fw-semibold">
+                <i class="fa-solid fa-magnifying-glass me-1"></i> CampusFind Directory
+            </span>
+            <h1 class="h2 fw-bold text-purple mb-1">@ViewBag.Title</h1>
+            <p class="text-secondary small mb-0">
+                Browse reported missing belongings on campus or post a new lost item report.
+            </p>
+        </div>
+
+        <div class="flex-shrink-0">
+            <a href="@Url.Action("Create", "LostItem")" class="btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-3 cf-purple-btn shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i>Add New Lost Item
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <section aria-label="Filter and sort lost items" class="card bg-white border border-light-purple rounded-4 shadow-sm mb-4">
+        <div class="card-body bg-light-purple bg-opacity-50 p-3 p-md-4 rounded-4">
+            @using (Html.BeginForm("Index", "LostItems", FormMethod.Get, new { @class = "row g-3 align-items-end" }))
+            {
+                <!-- Keyword / Location Search -->
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label for="search" class="form-label small fw-semibold text-dark mb-1">Search Item or Location</label>
+                    <input type="text" id="search" name="search" value="@selectedSearch"
+                           class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3"
+                           placeholder="e.g., Backpack, Library..." />
+                </div>
+
+                <!-- Category Filter -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                    <label for="categoryId" class="form-label small fw-semibold text-dark mb-1">Category</label>
+                    <select id="categoryId" name="categoryId" class="form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3">
+                        <option value="">All Categories</option>
+                        @if (ViewBag.Categories != null)
+                        {
+                            foreach (var cat in ViewBag.Categories)
+                            {
+                                string catVal = cat.CategoryId.ToString();
+                                <option value="@catVal" @(selectedCategory == catVal ? "selected" : "")>@cat.CategoryName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                    <label for="status" class="form-label small fw-semibold text-dark mb-1">Status</label>
+                    <select id="status" name="status" class="form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3">
+                        <option value="">All Statuses</option>
+                        @foreach (LostItemStatus st in Enum.GetValues(typeof(LostItemStatus)))
+                        {
+                            string stVal = ((int)st).ToString();
+                            <option value="@stVal" @(selectedStatus == stVal ? "selected" : "")>@st</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Sort By -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                    <label for="sort" class="form-label small fw-semibold text-dark mb-1">Sort By</label>
+                    <select id="sort" name="sort" class="form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3">
+                        <option value="newest" @(selectedSort == "newest" ? "selected" : "")>Newest Reported</option>
+                        <option value="lost_desc" @(selectedSort == "lost_desc" ? "selected" : "")>Lost Date (Latest)</option>
+                        <option value="lost_asc" @(selectedSort == "lost_asc" ? "selected" : "")>Lost Date (Oldest)</option>
+                        <option value="name_asc" @(selectedSort == "name_asc" ? "selected" : "")>Item Name (A–Z)</option>
+                    </select>
+                </div>
+
+                <!-- Filter / Reset Actions -->
+                <div class="col-12 col-sm-6 col-md-8 col-lg-3 d-flex gap-2">
+                    <button type="submit" class="btn bg-purple text-white border border-purple fw-semibold flex-grow-1 rounded-3 cf-purple-btn">
+                        <i class="fa-solid fa-filter me-1"></i>Apply
+                    </button>
+                    <a href="@Url.Action("Index", "LostItems")" class="btn bg-white text-purple border border-purple fw-semibold px-3 rounded-3">
+                        Reset
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-secondary">
+        <span>
+            Showing <strong class="text-dark">@(Model != null ? Model.Count() : 0)</strong> lost item(s)
+        </span>
+    </div>
+
+    <!-- Lost Items Card Grid -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model)
+            {
+                string statusBadgeClass;
+                switch (item.Status)
+                {
+                    case LostItemStatus.Found:
+                        statusBadgeClass = "bg-success text-white";
+                        break;
+                    case LostItemStatus.Claimed:
+                    case LostItemStatus.Delivered:
+                        statusBadgeClass = "bg-purple text-white";
+                        break;
+                    case LostItemStatus.Closed:
+                        statusBadgeClass = "bg-secondary text-white";
+                        break;
+                    default:
+                        statusBadgeClass = "bg-light-purple text-purple border border-purple";
+                        break;
+                }
+
+                <div class="col">
+                    <article class="card h-100 bg-white text-dark border border-light-purple cf-item-card rounded-4 shadow-sm overflow-hidden d-flex flex-column">
+
+                        <!-- Top Image & Status Badge -->
+                        <div class="position-relative bg-light-purple border-bottom border-light-purple" style="height: 200px;">
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@Url.Content(item.ImageUrl)" alt="@item.ItemName" class="w-100 h-100 object-fit-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-purple">
+                                    <i class="fa-regular fa-image fs-1 mb-2 opacity-75"></i>
+                                    <span class="small fw-medium">No Photo Provided</span>
+                                </div>
+                            }
+
+                            <span class="badge @statusBadgeClass rounded-pill px-3 py-2 position-absolute top-0 end-0 m-3 shadow-sm">
+                                @item.Status
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body p-4 flex-grow-1 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge bg-light-purple text-purple border border-light-purple rounded-pill px-2 py-1 small fw-semibold">
+                                    @(item.Category != null ? item.Category.CategoryName : "General")
+                                </span>
+                                <span class="small text-secondary">
+                                    <i class="fa-regular fa-calendar me-1 text-purple"></i>@item.LostDate.ToString("MMM dd, yyyy")
+                                </span>
+                            </div>
+
+                            <h2 class="h5 fw-bold text-dark mb-2">@item.ItemName</h2>
+
+                            <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                {
+                                    @(item.Description.Length > 110 ? item.Description.Substring(0, 110) + "..." : item.Description)
+                                }
+                                else
+                                {
+                                    <span class="fst-italic">No additional description provided.</span>
+                                }
+                            </p>
+
+                            <!-- Metadata Details -->
+                            <ul class="list-unstyled small text-dark bg-light-purple bg-opacity-50 border border-light-purple rounded-3 p-3 mb-0 d-flex flex-column gap-2">
+                                <li class="d-flex align-items-center">
+                                    <i class="fa-solid fa-location-dot text-purple me-2" style="width: 16px;"></i>
+                                    <span class="fw-semibold me-1">Location:</span>
+                                    <span class="text-secondary text-truncate">@(string.IsNullOrWhiteSpace(item.Location) ? "Not specified" : item.Location)</span>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="fa-solid fa-palette text-purple me-2" style="width: 16px;"></i>
+                                    <span class="fw-semibold me-1">Major Color:</span>
+                                    <span class="text-secondary">@(item.MajorColor != null ? item.MajorColor.ColorName : "N/A")</span>
+                                    @if (item.ItemColors != null && item.ItemColors.Any())
+                                    {
+                                        <span class="ms-1 text-muted">(+@item.ItemColors.Count more)</span>
+                                    }
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="fa-solid fa-phone text-purple me-2" style="width: 16px;"></i>
+                                    <span class="fw-semibold me-1">Contact:</span>
+                                    <span class="text-secondary">@item.Phone</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="card-footer bg-white border-top border-light-purple px-4 py-3 d-flex justify-content-between align-items-center">
+                            <span class="small text-secondary text-truncate me-2">
+                                <i class="fa-regular fa-user me-1 text-purple"></i>
+                                @(item.ApplicationUser != null && !string.IsNullOrWhiteSpace(item.ApplicationUser.UserName) ? item.ApplicationUser.UserName : "Campus Member")
+                            </span>
+
+                            <div class="d-flex gap-2 flex-shrink-0">
+                                <a href="@Url.Action("Details", "LostItems", new { id = item.LostItemId })"
+                                   class="btn btn-sm bg-purple text-white border border-purple fw-semibold px-3 rounded-pill cf-purple-btn">
+                                    Details
+                                </a>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card bg-white border border-light-purple rounded-4 shadow-sm text-center py-5 px-4">
+            <div class="card-body">
+                <div class="bg-light-purple text-purple rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                    <i class="fa-solid fa-box-open fs-4"></i>
+                </div>
+                <h3 class="h5 fw-bold text-dark">No Lost Items Found</h3>
+                <p class="text-secondary small mb-4">
+                    Try adjusting your filters or post a new lost item report.
+                </p>
+                <a href="@Url.Action("Create", "LostItems")" class="btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-pill cf-purple-btn">
+                    <i class="fa-solid fa-plus me-1"></i>Add New Lost Item
+                </a>
+            </div>
+        </div>
+    }
+
+</main>

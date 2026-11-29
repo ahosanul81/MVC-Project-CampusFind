@@ -1,41 +1,87 @@
 ﻿@model CampusFind.Models.RegisterViewModel
 @{
     ViewBag.Title = "Register";
+    ViewBag.NavBg = "bg-purple";
 }
 
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
+<main aria-labelledby="title" class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-7 col-xl-6">
+            <div class="card bg-white text-dark border border-1 border-purple shadow-sm rounded-4 overflow-hidden">
 
-    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { role = "form" }))
-    {
-        @Html.AntiForgeryToken()
-        <h4>Create a new account.</h4>
-        <hr />
-        @Html.ValidationSummary("", new { @class = "text-danger" })
-        <div class="row">
-            @Html.LabelFor(m => m.Email, new { @class = "col-md-2 col-form-label" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                <!-- Card Header -->
+                <div class="card-header bg-light-purple border-bottom border-purple px-4 py-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="bg-purple text-white rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </span>
+                        <div>
+                            <h2 id="title" class="h4 mb-0 fw-bold text-purple">@ViewBag.Title</h2>
+                            <p class="small text-secondary mb-0">Join CampusFind to report lost items or verify found belongings.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body bg-white p-4 p-sm-5">
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger border border-danger-subtle small py-2 px-3 rounded-3 mb-4" })
+
+                        <!-- Email Row -->
+                        <div class="row align-items-center mb-3">
+                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                                @Html.LabelFor(m => m.Email, new { @class = "col-form-label fw-semibold text-dark py-0" })
+                            </div>
+                            <div class="col-12 col-sm-8">
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "student@campus.edu", autocomplete = "email" })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+                        </div>
+
+                        <!-- Password Row -->
+                        <div class="row align-items-center mb-3">
+                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                                @Html.LabelFor(m => m.Password, new { @class = "col-form-label fw-semibold text-dark py-0" })
+                            </div>
+                            <div class="col-12 col-sm-8">
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "Minimum 6 characters", autocomplete = "new-password" })
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password Row -->
+                        <div class="row align-items-center mb-4">
+                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-form-label fw-semibold text-dark py-0" })
+                            </div>
+                            <div class="col-12 col-sm-8">
+                                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "Re-enter password", autocomplete = "new-password" })
+                                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger small d-block mt-1" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <button type="submit" class="btn bg-purple text-white border border-purple fw-semibold w-100 py-2 rounded-3 cf-purple-btn">
+                                    Register Account
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer bg-white border-top border-light-purple px-4 py-3 text-center">
+                    <span class="small text-secondary">Already have an account?</span>
+                    @Html.ActionLink("Sign in here", "Login", "Account", null, new { @class = "small fw-semibold text-purple text-decoration-none ms-1" })
+                </div>
+
             </div>
         </div>
-        <div class="row">
-            @Html.LabelFor(m => m.Password, new { @class = "col-md-2 col-form-label" })
-            <div class="col-md-10">
-                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="row">
-            @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 col-form-label" })
-            <div class="col-md-10">
-                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="row">
-            <div class="offset-md-2 col-md-10">
-                <input type="submit" value="Register" class="btn btn-outline-dark" />
-            </div>
-        </div>
-    }
+    </div>
 </main>
 
 @section Scripts {

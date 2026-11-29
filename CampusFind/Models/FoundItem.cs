@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Web;
+
+namespace CampusFind.Models
+{
+    public class FoundItem
+    {
+        public int FoundItemId { get; set; }
+        [Required, Display(Name = "Item Name")]
+        public string ItemName { get; set; }
+        public string Description { get; set; } = string.Empty;
+
+        [Required]
+        public int CategoryId { get; set; }
+        [ForeignKey("CategoryId")]
+        public Category Category { get; set; }
+
+        [Required]
+        public string Location { get; set; }
+        [Required, DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode =true), Display(Name ="Found Date")]
+        public DateTime FoundDate { get; set; }
+
+        [Required]
+        public Color MajorColor { get; set; }
+
+        // Status, media & reporting metadata
+        public LostItemStatus Status { get; set; } = LostItemStatus.Lost;
+        public string ImageUrl { get; set; } = String.Empty;
+
+        [Required, StringLength(13), Display(Name = "Phone")]
+        public string Phone { get; set; }
+
+        public string ReportedUserId { get; set; }
+
+        [ForeignKey("ReportedUserId")]
+        public virtual ApplicationUser ApplicationUser { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
+
+        public ICollection<ItemColor> ItemColors { get; set; } = new List<ItemColor>();
+    }
+}

@@ -171,16 +171,31 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LostItemController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\AccountViewModels.cs" />
-    <Compile Include="Models\Categories.cs" />
+    <Compile Include="Migrations\Application\202611291729553_ScriptSecurity.cs" />
+    <Compile Include="Migrations\Application\202611291729553_ScriptSecurity.Designer.cs">
+      <DependentUpon>202611291729553_ScriptSecurity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Application\Configuration.cs" />
+    <Compile Include="Migrations\CampusFind\202611291748148_ScriptCampusFInd-1.cs" />
+    <Compile Include="Migrations\CampusFind\202611291748148_ScriptCampusFInd-1.Designer.cs">
+      <DependentUpon>202611291748148_ScriptCampusFInd-1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\CampusFind\Configuration.cs" />
+    <Compile Include="Models\CampusFindDbContext.cs" />
+    <Compile Include="Models\ViewModels\AccountViewModels.cs" />
+    <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Color.cs" />
+    <Compile Include="Models\FoundItem.cs" />
     <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ItemCLaim.cs" />
+    <Compile Include="Models\ItemColor.cs" />
     <Compile Include="Models\LostItem.cs" />
-    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\ViewModels\ManageViewModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -255,6 +270,8 @@
     <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
     <Content Include="Views\Shared\Lockout.cshtml" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\LostItem\Index.cshtml" />
+    <Content Include="Views\LostItem\Create.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -285,6 +302,14 @@
     <Content Include="Scripts\bootstrap.bundle.js.map" />
     <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\Application\202611291729553_ScriptSecurity.resx">
+      <DependentUpon>202611291729553_ScriptSecurity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\CampusFind\202611291748148_ScriptCampusFInd-1.resx">
+      <DependentUpon>202611291748148_ScriptCampusFInd-1.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
