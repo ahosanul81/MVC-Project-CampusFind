@@ -2,7 +2,41 @@
     ViewBag.Title = "Home Page";
 }
 <style>
-    
+    .hero-section {
+        background: linear-gradient(180deg, #1c1030 0%, #1c1030 45%, #4c1d95 82%, #2f0573 100%);
+        position: relative;
+    }
+
+    .bg-purple {
+        background-color: #7c3aed !important;
+    }
+
+    .bg-purple-subtle {
+        background-color: #f0e7ff !important;
+    }
+
+    .text-purple {
+        color: #a78bfa !important;
+    }
+
+    .border-purple {
+        border-color: #a78bfa !important;
+    }
+
+    .border-purple-subtle {
+        border-color: #ddd6fe !important;
+    }
+
+    .hero-search-btn {
+        background-color: #7c3aed;
+        color: #ffffff;
+        border: none;
+    }
+
+        .hero-search-btn:hover {
+            background-color: #6d28d9;
+            color: #ffffff;
+        }
 </style>
 <main class=" bg-body-tertiary">
     <!-- ==================== HERO ==================== -->
@@ -30,17 +64,17 @@
                     <form asp-page="/Items" method="get"
                           class="bg-white p-2 rounded-pill shadow-lg mb-4 w-100">
 
-                        <div class="input-group align-items-center row">
-                            <span class="input-group-text bg-transparent border-0 text-purple ps-3 col-1">
+                        <div class="input-group align-items-center">
+                            <span class="input-group-text bg-transparent border-0 text-purple ps-3">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </span>
 
                             <input type="text" name="query"
-                                   class="form-control border-0 shadow-none col-8"
+                                   class="form-control border-0 shadow-none"
                                    placeholder="Search for a lost phone, ID card, keys…"
                                    aria-label="Search lost and found items" />
 
-                            <button class="btn hero-search-btn rounded-pill px-4 fw-semibold ms-auto col-3"
+                            <button class="btn hero-search-btn rounded-pill px-4 fw-semibold ms-1"
                                     type="submit">
                                 Search
                             </button>
@@ -122,7 +156,6 @@
             </div>
         </div>
     </section>
-
     <!-- ==================== RECENT ITEMS ==================== -->
     <section class="container py-3">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">

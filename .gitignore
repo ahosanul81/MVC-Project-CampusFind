@@ -20,3 +20,8 @@ packages/
 [Oo]bj/
 **/App_Data/*.mdf
 **/App_Data/*.ldf
+# Local database files
+*.mdf
+*.ldf
+
+

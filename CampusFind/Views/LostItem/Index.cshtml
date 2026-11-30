@@ -10,14 +10,12 @@
     string selectedSort = Request.QueryString["sort"] ?? "newest";
 }
 
-<main class="container py-5 mt-4">
+<main class="container py-5 mt-5">
 
     <!-- Top Header & Add Button -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-light-purple">
         <div>
-            <span class="badge bg-light-purple text-purple border border-light-purple rounded-pill px-3 py-1 mb-2 fw-semibold">
-                <i class="fa-solid fa-magnifying-glass me-1"></i> CampusFind Directory
-            </span>
+ 
             <h1 class="h2 fw-bold text-purple mb-1">@ViewBag.Title</h1>
             <p class="text-secondary small mb-0">
                 Browse reported missing belongings on campus or post a new lost item report.
@@ -124,7 +122,7 @@
                         statusBadgeClass = "bg-secondary text-white";
                         break;
                     default:
-                        statusBadgeClass = "bg-light-purple text-purple border border-purple";
+                        statusBadgeClass = "bg-danger text-purple border border-purple";
                         break;
                 }
 
@@ -132,7 +130,7 @@
                     <article class="card h-100 bg-white text-dark border border-light-purple cf-item-card rounded-4 shadow-sm overflow-hidden d-flex flex-column">
 
                         <!-- Top Image & Status Badge -->
-                        <div class="position-relative bg-light-purple border-bottom border-light-purple" style="height: 200px;">
+                        <div class="position-relative  border-bottom border-light-purple" style="height: 200px;">
                             @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                             {
                                 <img src="@Url.Content(item.ImageUrl)" alt="@item.ItemName" class="w-100 h-100 object-fit-cover" />

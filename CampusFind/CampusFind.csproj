@@ -163,6 +163,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controllers\LostItemController.cs" />
     <Content Include=".gitignore" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
@@ -187,6 +188,18 @@
     </Compile>
     <Compile Include="Migrations\CampusFind\Configuration.cs" />
     <Compile Include="Models\CampusFindDbContext.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Migrations\Application\202611291729553_ScriptSecurity.cs" />
+    <Compile Include="Migrations\Application\202611291729553_ScriptSecurity.Designer.cs">
+      <DependentUpon>202611291729553_ScriptSecurity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Application\Configuration.cs" />
+    <Compile Include="Migrations\CampusFind\202611291748148_ScriptCampusFInd-1.cs" />
+    <Compile Include="Migrations\CampusFind\202611291748148_ScriptCampusFInd-1.Designer.cs">
+      <DependentUpon>202611291748148_ScriptCampusFInd-1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\CampusFind\Configuration.cs" />
+    <Compile Include="Models\CampusFindDbContext.cs" />
     <Compile Include="Models\ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Color.cs" />
@@ -195,6 +208,7 @@
     <Compile Include="Models\ItemCLaim.cs" />
     <Compile Include="Models\ItemColor.cs" />
     <Compile Include="Models\LostItem.cs" />
+    <Compile Include="Models\ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\ViewModels\ManageViewModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
@@ -243,14 +257,6 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Home\About.cshtml" />
-    <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
     <Content Include="Views\Account\ConfirmEmail.cshtml" />
     <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
     <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
@@ -262,16 +268,24 @@
     <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
     <Content Include="Views\Account\SendCode.cshtml" />
     <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\LostItem\Create.cshtml" />
+    <Content Include="Views\LostItem\Index.cshtml" />
     <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
     <Content Include="Views\Manage\ChangePassword.cshtml" />
     <Content Include="Views\Manage\Index.cshtml" />
     <Content Include="Views\Manage\ManageLogins.cshtml" />
     <Content Include="Views\Manage\SetPassword.cshtml" />
     <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
-    <Content Include="Views\LostItem\Index.cshtml" />
-    <Content Include="Views\LostItem\Create.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
