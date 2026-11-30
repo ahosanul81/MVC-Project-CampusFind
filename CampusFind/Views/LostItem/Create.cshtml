@@ -1,4 +1,4 @@
-﻿@model CampusFind.Models.LostItem
+﻿@model CampusFind.Models.ViewModels.LostItemVM
 @using CampusFind.Models
 @{
     ViewBag.Title = "Create";
@@ -8,7 +8,7 @@
 <main aria-labelledby="title" class="container py-5 mt-5">
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-8">
-            <div class="card bg-white text-dark border border-2 border-purple shadow-sm rounded-4 overflow-hidden">
+            <div class="card bg-white text-dark border border-1 border-purple shadow-sm rounded-4 overflow-hidden">
 
                 <!-- Card Header -->
                 <div class="card-header bg-light-purple border-bottom border-purple px-4 py-4">
@@ -22,7 +22,7 @@
                                 <p class="small text-secondary mb-0">Provide accurate details so finders and campus hubs can identify your item.</p>
                             </div>
                         </div>
-                        <a href="@Url.Action("Index", "LostItems")" class="btn btn-sm bg-white text-purple border border-purple rounded-pill px-3 fw-semibold">
+                        <a href="@Url.Action("Index", "LostItem")" class="btn btn-sm bg-white text-purple border border-purple rounded-pill px-3 fw-semibold">
                             <i class="fa-solid fa-arrow-left me-1"></i>Back to List
                         </a>
                     </div>
@@ -30,18 +30,30 @@
 
                 <!-- Card Body -->
                 <div class="card-body bg-white p-4 p-sm-5">
-                    @using (Html.BeginForm("Create", "LostItems", FormMethod.Post, new { enctype = "multipart/form-data", role = "form" }))
+                    <div id="msg"></div>
+                    @using (Ajax.BeginForm(
+                        "Create", 
+                        "LostItem",
+                        new AjaxOptions
+                        {
+                           HttpMethod= "POST",
+                           InsertionMode= InsertionMode.Replace,
+                           UpdateTargetId="msg",
+                           OnComplete ="ClearAll"
+
+                        },
+                        new { enctype = "multipart/form-data", role = "form" }
+                   ))
                     {
                         @Html.AntiForgeryToken()
-
                         @Html.ValidationSummary(true, "", new { @class = "alert alert-danger border border-danger-subtle small py-2 px-3 rounded-3 mb-4" })
 
                         <!-- Item Name -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4  mb-1 mb-sm-0 ">
                                 @Html.LabelFor(m => m.ItemName, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.TextBoxFor(m => m.ItemName, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "e.g., Dell Inspiron Laptop, Backpack" })
                                 @Html.ValidationMessageFor(m => m.ItemName, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -49,10 +61,10 @@
 
                         <!-- Category -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
                                 @Html.LabelFor(m => m.CategoryId, "Category", new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.DropDownListFor(m => m.CategoryId, (SelectList)ViewBag.Categories, "-- Select Category --", new { @class = "form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })
                                 @Html.ValidationMessageFor(m => m.CategoryId, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -60,10 +72,10 @@
 
                         <!-- Location -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
                                 @Html.LabelFor(m => m.Location, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.TextBoxFor(m => m.Location, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "e.g., Central Library, 2nd Floor" })
                                 @Html.ValidationMessageFor(m => m.Location, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -71,10 +83,10 @@
 
                         <!-- Lost Date -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
                                 @Html.LabelFor(m => m.LostDate, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.TextBoxFor(m => m.LostDate, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })
                                 @Html.ValidationMessageFor(m => m.LostDate, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -82,22 +94,22 @@
 
                         <!-- Major Color -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
-                                @Html.LabelFor(m => m.MajorColor, "Major Color", new { @class = "col-form-label fw-semibold text-dark py-0" })
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
+                                @Html.LabelFor(m => m.MajorColorId, "Major Color", new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
-                                @Html.TextBoxFor(m => m.LostDate, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })
-                                @*@Html.DropDownList("MajorColorId", (SelectList)ViewBag.MajorColorId, "-- Select Major Color --", new { @class = "form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })*@
-                                @Html.ValidationMessageFor(m => m.MajorColor, "", new { @class = "text-danger small d-block mt-1" })
+                            <div class="col-lg-10 col-sm-8">
+                                @*@Html.TextBoxFor(m => m.LostDate, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })*@
+                                @Html.DropDownList("MajorColorId", (SelectList)ViewBag.Colors, "-- Select Major Color --", new { @class = "form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })
+                                @Html.ValidationMessageFor(m => m.MajorColorId, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
                         </div>
 
                         <!-- Status -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
                                 @Html.LabelFor(m => m.Status, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.EnumDropDownListFor(m => m.Status, new { @class = "form-select bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" })
                                 @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -105,10 +117,10 @@
 
                         <!-- Phone -->
                         <div class="row align-items-center mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0">
                                 @Html.LabelFor(m => m.Phone, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 col-sm-8">
                                 @Html.TextBoxFor(m => m.Phone, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "01XXXXXXXXX", maxlength = "13" })
                                 @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -116,12 +128,13 @@
 
                         <!-- Picture Upload (File Input) -->
                         <div class="row align-items-start mb-3">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0 pt-sm-2">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0 pt-sm-2">
                                 <label for="pictureFile" class="col-form-label fw-semibold text-dark py-0">Picture</label>
                             </div>
-                            <div class="col-12 col-sm-8">
-                                <input type="file" id="pictureFile" name="pictureFile" accept="image/*"
-                                       class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" />
+                            <div class="col-lg-10 col-sm-8">
+                                @Html.TextBoxFor(p => p.ImageFile, new {@class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", type= "file" })
+                                @*<input type="file" id="pictureFile" name="pictureFile" accept="image/*"
+                                       class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" />*@
                                 <div class="form-text text-secondary small mt-1">
                                     Optional. Upload a clear photo (JPG, PNG, WEBP).
                                 </div>
@@ -130,10 +143,10 @@
 
                         <!-- Description -->
                         <div class="row align-items-start mb-4">
-                            <div class="col-12 col-sm-4 mb-1 mb-sm-0 pt-sm-2">
+                            <div class="col-lg-2 text-lg-end col-sm-4 mb-1 mb-sm-0 pt-sm-2">
                                 @Html.LabelFor(m => m.Description, new { @class = "col-form-label fw-semibold text-dark py-0" })
                             </div>
-                            <div class="col-12 col-sm-8">
+                            <div class="col-lg-10 text-lg-end col-sm-8">
                                 @Html.TextAreaFor(m => m.Description, 4, 40, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", placeholder = "Brand, model, stickers, scratches, or other identifying details..." })
                                 @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger small d-block mt-1" })
                             </div>
@@ -141,11 +154,11 @@
 
                         <!-- Submit Row -->
                         <div class="row pt-2 border-top border-light-purple">
-                            <div class="col-12 col-sm-8 offset-sm-4 d-flex gap-2 pt-3">
+                            <div class="col-4 text-lg-end col-sm-8 offset-sm-4 d-flex gap-2 pt-3">
                                 <a href="@Url.Action("Index", "LostItems")" class="btn bg-light-purple text-dark border border-light-purple fw-semibold px-4 py-2 rounded-3">
                                     Cancel
                                 </a>
-                                <button type="submit" class="btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-3 cf-purple-btn flex-grow-1">
+                                <button type="submit" class="col-8 btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-3 cf-purple-btn flex-grow-1">
                                     <i class="fa-solid fa-check me-1"></i>Post Lost Item
                                 </button>
                             </div>
@@ -160,4 +173,5 @@
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
 }

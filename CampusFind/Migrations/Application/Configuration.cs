@@ -1,6 +1,5 @@
 ﻿namespace CampusFind.Migrations.Application
 {
-
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Migrations;

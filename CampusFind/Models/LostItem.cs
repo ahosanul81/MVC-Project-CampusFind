@@ -26,7 +26,7 @@ namespace CampusFind.Models
         [Required]
         public int CategoryId { get; set; }
         [ForeignKey("CategoryId")]
-        public Category Category { get; set; }
+        public virtual Category Category { get; set; }
 
 
         public string Location { get; set; } = string.Empty;
@@ -35,8 +35,14 @@ namespace CampusFind.Models
         [Required, DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true), Display(Name = "Lost Date")]
         public DateTime LostDate { get; set; }
 
+
+
         [Required]
-        public Color MajorColor { get; set; }
+        public int MajorColorId { get; set; }
+
+        [ForeignKey("MajorColorId")]
+        public virtual Color Color { get; set; }
+
 
    
         public LostItemStatus Status { get; set; } = LostItemStatus.Lost;
@@ -54,6 +60,6 @@ namespace CampusFind.Models
         public DateTime? UpdatedAt { get; set; }
 
 
-        public ICollection<ItemColor> ItemColors { get; set; } = new List<ItemColor>();
+        public virtual ICollection<ItemColor> ItemColors { get; set; } = new List<ItemColor>();
     }
 }

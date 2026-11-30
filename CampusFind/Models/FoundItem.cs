@@ -17,15 +17,22 @@ namespace CampusFind.Models
         [Required]
         public int CategoryId { get; set; }
         [ForeignKey("CategoryId")]
-        public Category Category { get; set; }
+        public virtual Category Category { get; set; }
 
         [Required]
         public string Location { get; set; }
         [Required, DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode =true), Display(Name ="Found Date")]
         public DateTime FoundDate { get; set; }
 
+
+
         [Required]
-        public Color MajorColor { get; set; }
+        public int MajorColorId { get; set; }
+
+        [ForeignKey("MajorColorId")]
+        public virtual Color Color { get; set; }
+
+
 
         // Status, media & reporting metadata
         public LostItemStatus Status { get; set; } = LostItemStatus.Lost;
@@ -42,6 +49,6 @@ namespace CampusFind.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
 
-        public ICollection<ItemColor> ItemColors { get; set; } = new List<ItemColor>();
+        public virtual ICollection<ItemColor> ItemColors { get; set; } = new List<ItemColor>();
     }
 }

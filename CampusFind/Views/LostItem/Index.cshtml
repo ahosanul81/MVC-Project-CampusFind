@@ -31,7 +31,7 @@
 
     <!-- Filter & Sort Bar -->
     <section aria-label="Filter and sort lost items" class="card bg-white border border-light-purple rounded-4 shadow-sm mb-4">
-        <div class="card-body bg-light-purple bg-opacity-50 p-3 p-md-4 rounded-4">
+        <div class="card-body bg-light-purple bg-opacity-50 p-3 p-md-3 rounded-4">
             @using (Html.BeginForm("Index", "LostItems", FormMethod.Get, new { @class = "row g-3 align-items-end" }))
             {
                 <!-- Keyword / Location Search -->
@@ -87,7 +87,7 @@
                     <button type="submit" class="btn bg-purple text-white border border-purple fw-semibold flex-grow-1 rounded-3 cf-purple-btn">
                         <i class="fa-solid fa-filter me-1"></i>Apply
                     </button>
-                    <a href="@Url.Action("Index", "LostItems")" class="btn bg-white text-purple border border-purple fw-semibold px-3 rounded-3">
+                    <a href="@Url.Action("Index", "LostItem")" class="btn bg-white text-purple border border-purple fw-semibold px-3 rounded-3">
                         Reset
                     </a>
                 </div>
@@ -182,7 +182,7 @@
                                 <li class="d-flex align-items-center">
                                     <i class="fa-solid fa-palette text-purple me-2" style="width: 16px;"></i>
                                     <span class="fw-semibold me-1">Major Color:</span>
-                                    <span class="text-secondary">@(item.MajorColor != null ? item.MajorColor.ColorName : "N/A")</span>
+                                    <span class="text-secondary"> "N/A"</span>
                                     @if (item.ItemColors != null && item.ItemColors.Any())
                                     {
                                         <span class="ms-1 text-muted">(+@item.ItemColors.Count more)</span>
@@ -204,7 +204,7 @@
                             </span>
 
                             <div class="d-flex gap-2 flex-shrink-0">
-                                <a href="@Url.Action("Details", "LostItems", new { id = item.LostItemId })"
+                                <a href="@Url.Action("Details", "LostItem", new { id = item.LostItemId })"
                                    class="btn btn-sm bg-purple text-white border border-purple fw-semibold px-3 rounded-pill cf-purple-btn">
                                     Details
                                 </a>
@@ -227,7 +227,7 @@
                 <p class="text-secondary small mb-4">
                     Try adjusting your filters or post a new lost item report.
                 </p>
-                <a href="@Url.Action("Create", "LostItems")" class="btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-pill cf-purple-btn">
+                <a href="@Url.Action("Create", "LostItem")" class="btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-pill cf-purple-btn">
                     <i class="fa-solid fa-plus me-1"></i>Add New Lost Item
                 </a>
             </div>

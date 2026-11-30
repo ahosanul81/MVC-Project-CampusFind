@@ -5,14 +5,43 @@
     {
         @Html.AntiForgeryToken()
 
-        <ul class="navbar-nav flex-row align-items-center gap-2 mb-0">
-            <li class="nav-item">
-                @Html.ActionLink("Hello " + User.Identity.GetUserName() + "!", "Index", "Manage", routeValues: null,
-                    htmlAttributes: new { title = "Manage", @class = "nav-link text-white px-3 py-1 rounded-pill" })
-            </li>
-            <li class="nav-item">
-                <a class="btn btn-sm bg-purple-subtle text-dark border border-2 border-purple rounded-pill px-3 fw-semibold cf-auth-btn"
-                   href="javascript:document.getElementById('logoutForm').submit()">Log off</a>
+        <ul class="navbar-nav align-items-center mb-0">
+            <li class="nav-item dropdown position-relative">
+                <a class="nav-link p-0 d-flex align-items-center"
+                   href="#"
+                   id="userDropdown"
+                   role="button"
+                   aria-expanded="false">
+                    <img src="https://ui-avatars.com/api/?name=@User.Identity.GetUserName()&background=6f42c1&color=fff&rounded=true"
+                         alt="User Avatar"
+                         class="rounded-circle border border-2 border-white shadow-sm cf-user-avatar" 
+                         height="40" width="40"
+                         />
+                </a>
+
+                <ul id="userDropdownMenu"
+                    class="dropdown-menu dropdown-menu-start end-50 border border-1 border-purple shadow border-0 mt-2 cf-user-menu"
+                    aria-labelledby="userDropdown">
+                    <li class="px-3 py-2">
+                        <span class="d-block fw-semibold text-dark text-truncate">@User.Identity.GetUserName()</span>
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li>
+                        @Html.ActionLink("Dashboard", "Index", "Dashboard", routeValues: null,
+                            htmlAttributes: new { @class = "dropdown-item" })
+                    </li>
+                    <li>
+                        @Html.ActionLink("Profile", "Index", "Manage", routeValues: null,
+                            htmlAttributes: new { title = "Manage", @class = "dropdown-item" })
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li>
+                        <a class="dropdown-item text-danger fw-semibold"
+                           href="javascript:document.getElementById('logoutForm').submit()">
+                            Log off
+                        </a>
+                    </li>
+                </ul>
             </li>
         </ul>
     }
@@ -38,3 +67,38 @@ else
         </li>
     </ul>
 }
+
+<script>
+    (function () {
+        document.addEventListener("DOMContentLoaded", function () {
+            var toggle = document.getElementById("userDropdown");
+            var menu = document.getElementById("userDropdownMenu");
+            if (!toggle || !menu) return;
+
+            function setMenuState(isOpen) {
+                menu.classList.toggle("show", isOpen);
+                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            }
+
+            toggle.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var willOpen = !menu.classList.contains("show");
+                setMenuState(willOpen);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!menu.classList.contains("show")) return;
+                if (!toggle.contains(event.target) && !menu.contains(event.target)) {
+                    setMenuState(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && menu.classList.contains("show")) {
+                    setMenuState(false);
+                }
+            });
+        });
+    })();
+</script>
