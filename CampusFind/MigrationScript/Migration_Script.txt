@@ -1,0 +1,12 @@
+
+-- For CampusFind
+Enable-Migrations -ContextTypeName CampusFind.Models.CampusFindDbContext -MigrationsDirectory Migrations\CampusFind
+Add-Migration "ScriptCampusFind" -ConfigurationTypeName CampusFind.Migrations.CampusFind.Configuration
+Update-Database -ConfigurationTypeName CampusFind.Migrations.CampusFind.Configuration
+
+
+--For Security
+
+Enable-Migrations -ContextTypeName CampusFind.Models.ApplicationDbContext -MigrationsDirectory Migrations\Application
+Add-Migration "ScriptSecurity" -ConfigurationTypeName CampusFind.Migrations.Application.Configuration
+Update-Database -ConfigurationTypeName CampusFind.Migrations.Application.Configuration
