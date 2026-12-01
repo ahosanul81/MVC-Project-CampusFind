@@ -20,7 +20,7 @@ namespace CampusFind.Models
         public int FoundItemId { get; set; }
         public int LostItemId { get; set; }
 
-        [Required]
+
         public string ClaimantUserId { get; set; }
 
         [Required]
@@ -41,7 +41,5 @@ namespace CampusFind.Models
         [ForeignKey("LostItemId")]
         public virtual LostItem LostItem { get; set; }
 
-        [ForeignKey("ClaimantUserId")]
-        public virtual ApplicationUser ClaimantUser { get; set; }
     }
 }

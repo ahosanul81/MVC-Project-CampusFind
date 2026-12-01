@@ -1,0 +1,200 @@
+﻿@model CampusFind.Models.ViewModels.FoundItemVM
+
+@{
+    ViewBag.Title = "Report Found Item";
+    ViewBag.NavBg = "bg-purple";
+}
+
+<div class="container py-4 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-success-subtle shadow-sm rounded-3 bg-white">
+                <div class="card-header bg-success text-white py-3 px-4 d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0 fw-semibold">
+                        <i class="fa fa-plus-circle me-2"></i>Add New Found Item
+                    </h4>
+                    <span class="badge bg-white text-success">
+                        <i class="fa fa-shield me-1"></i>CampusFind
+                    </span>
+                </div>
+
+                <div class="bg-success-subtle text-success-emphasis border-bottom border-success-subtle px-4 py-2 small">
+                    <i class="fa fa-leaf me-1"></i>
+                    Fill in the item details below. Fields marked with <span class="text-danger fw-bold">*</span> are required.
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <div id="foundItemAlert" class="d-none mb-3"></div>
+
+                    @using (Ajax.BeginForm(
+                        actionName: "Create",
+                        controllerName: "FoundItem",
+                        routeValues: null,
+                        ajaxOptions: new AjaxOptions
+                        {
+                            HttpMethod = "POST",
+                            OnBegin = "onFoundItemBegin",
+                            OnSuccess = "onFoundItemSuccess",
+                            OnFailure = "onFoundItemFailure"
+                        },
+                        htmlAttributes: new { id = "foundItemForm", novalidate = "novalidate", encType= "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger small" })
+
+                        <div class="row g-3">
+                            <!-- Item Name -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.ItemName, new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-cube"></i>
+                                    </span>
+                                    @Html.TextBoxFor(m => m.ItemName, new { @class = "form-control bg-white border-success-subtle", placeholder = "e.g., Black Backpack, Student ID" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.ItemName, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.CategoryId, "Category", new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-tags"></i>
+                                    </span>
+                                    @Html.DropDownListFor(m => m.CategoryId, (SelectList)ViewBag.Categories, "-- Select Category --", new { @class = "form-select bg-white border-success-subtle" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.CategoryId, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Location -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Location, new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-map-marker"></i>
+                                    </span>
+                                    @Html.TextBoxFor(m => m.Location, new { @class = "form-control bg-white border-success-subtle", placeholder = "e.g., Central Library 2nd Floor" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.Location, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Found Date -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.FoundDate, new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-calendar"></i>
+                                    </span>
+                                    @Html.TextBoxFor(m => m.FoundDate, "{0:yyyy-MM-dd}", new { @class = "form-control bg-white border-success-subtle", type = "date" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.FoundDate, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Major Color -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.MajorColorId, "Major Color", new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-paint-brush"></i>
+                                    </span>
+                                    @Html.DropDownListFor(m => m.MajorColorId, (SelectList)ViewBag.Colors, "-- Select Major Color --", new { @class = "form-select bg-white border-success-subtle" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.MajorColorId, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Phone, new { @class = "form-label fw-semibold" })
+                                <span class="text-danger">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-phone"></i>
+                                    </span>
+                                    @Html.TextBoxFor(m => m.Phone, new { @class = "form-control bg-white border-success-subtle", maxlength = "13", placeholder = "e.g., +8801XXXXXXXXX" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Image URL -->
+                            <div class="col-12">
+                                @Html.LabelFor(m => m.ImageUrl, "Image", new { @class = "form-label fw-semibold" })
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success">
+                                        <i class="fa fa-picture-o"></i>
+                                    </span>
+                                    @Html.TextBoxFor(m => m.ImageFile, new { @class = "form-control bg-white border-success-subtle", type="file" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.ImageUrl, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Description -->
+                            <div class="col-12">
+                                @Html.LabelFor(m => m.Description, new { @class = "form-label fw-semibold" })
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white border-success align-items-start pt-2">
+                                        <i class="fa fa-align-left"></i>
+                                    </span>
+                                    @Html.TextAreaFor(m => m.Description, 3, 40, new { @class = "form-control bg-white border-success-subtle", placeholder = "Add identifying marks, brand, stickers, or other details..." })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <hr class="my-4 border-success-subtle" />
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="reset" class="btn btn-outline-success bg-white">
+                                <i class="fa fa-undo me-1"></i>Reset
+                            </button>
+                            <button type="submit" id="btnSubmitFoundItem" class="btn btn-success text-white px-4">
+                                <i class="fa fa-paper-plane me-1"></i>Save Found Item
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showFoundAlert(type, iconClass, message) {
+            var alertBox = document.getElementById("foundItemAlert");
+            alertBox.className = "alert alert-" + type + " d-flex align-items-center mb-3";
+            alertBox.innerHTML = '<i class="' + iconClass + ' me-2"></i><div>' + message + '</div>';
+        }
+
+        function onFoundItemBegin() {
+            var btn = document.getElementById("btnSubmitFoundItem");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i>Saving...';
+        }
+
+        function onFoundItemSuccess(response) {
+            var btn = document.getElementById("btnSubmitFoundItem");
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa fa-paper-plane me-1"></i>Save Found Item';
+
+            if (response && response.success) {
+                showFoundAlert("success", "fa fa-check-circle", response.message || "Found item added successfully!");
+                document.getElementById("foundItemForm").reset();
+            } else {
+                showFoundAlert("warning", "fa fa-exclamation-triangle", (response && response.message) || "Please check the form fields.");
+            }
+        }
+
+        function onFoundItemFailure() {
+            var btn = document.getElementById("btnSubmitFoundItem");
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa fa-paper-plane me-1"></i>Save Found Item';
+            showFoundAlert("danger", "fa fa-times-circle", "Unable to submit the item right now. Please try again.");
+        }
+    </script>
+}

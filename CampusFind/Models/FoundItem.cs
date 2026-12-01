@@ -7,6 +7,14 @@ using System.Web;
 
 namespace CampusFind.Models
 {
+    public enum FoundItemStatus
+    {
+        Found = 1,
+        Claimed,
+        Verified,
+        Returned,
+        Closed
+    }
     public class FoundItem
     {
         public int FoundItemId { get; set; }
@@ -35,16 +43,14 @@ namespace CampusFind.Models
 
 
         // Status, media & reporting metadata
-        public LostItemStatus Status { get; set; } = LostItemStatus.Lost;
+        public FoundItemStatus Status { get; set; } = FoundItemStatus.Found;
         public string ImageUrl { get; set; } = String.Empty;
 
         [Required, StringLength(13), Display(Name = "Phone")]
         public string Phone { get; set; }
 
-        public string ReportedUserId { get; set; }
+        public string ReportedUserId { get; set; }= String.Empty;
 
-        [ForeignKey("ReportedUserId")]
-        public virtual ApplicationUser ApplicationUser { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }

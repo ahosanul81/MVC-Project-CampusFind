@@ -7,13 +7,15 @@
 
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/font-awesome.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
 
 </head>
 
 <body>
     
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm fixed-top py-3 @ViewBag.NavBg">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm fixed-top py-2 @ViewBag.NavBg d-flex justify-content-between">
         <div class="container">
 
             @Html.ActionLink("Campus Find", "Index", "Home", new { area = "" },
@@ -28,8 +30,8 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse d-sm-inline-flex  justify-content-between">
-                <ul class="navbar-nav flex-grow-1 gap-1">
+            <div class="collapse navbar-collapse ">
+                <ul class="navbar-nav mx-auto">
 
                     <li class="nav-item">
                         @Html.ActionLink("Home", "Index", "Home", new { area = "" },
@@ -42,14 +44,10 @@
                     </li>
 
                     <li class="nav-item">
-                        @Html.ActionLink("Found Items", "Index", "FoundItems", new { area = "" },
+                        @Html.ActionLink("Found Items", "Index", "FoundItem", new { area = "" },
                             new { @class = "nav-link rounded-pill px-3 text-white" })
                     </li>
 
-                    <li class="nav-item">
-                        @Html.ActionLink("Sports", "Index", "Sports", new { area = "" },
-                            new { @class = "nav-link rounded-pill px-3 text-white" })
-                    </li>
 
                     <li class="nav-item">
                         @Html.ActionLink("About", "About", "Home", new { area = "" },

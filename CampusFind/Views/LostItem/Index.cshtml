@@ -17,9 +17,6 @@
         <div>
  
             <h1 class="h2 fw-bold text-purple mb-1">@ViewBag.Title</h1>
-            <p class="text-secondary small mb-0">
-                Browse reported missing belongings on campus or post a new lost item report.
-            </p>
         </div>
 
         <div class="flex-shrink-0">
@@ -173,7 +170,7 @@
                             </p>
 
                             <!-- Metadata Details -->
-                            <ul class="list-unstyled small text-dark bg-light-purple bg-opacity-50 border border-light-purple rounded-3 p-3 mb-0 d-flex flex-column gap-2">
+                            <ul class="list-unstyled small text-dark bg-light-purple bg-opacity-50 border border-light-purple rounded-3 p-2 mb-0 d-flex flex-column gap-2">
                                 <li class="d-flex align-items-center">
                                     <i class="fa-solid fa-location-dot text-purple me-2" style="width: 16px;"></i>
                                     <span class="fw-semibold me-1">Location:</span>
@@ -200,7 +197,8 @@
                         <div class="card-footer bg-white border-top border-light-purple px-4 py-3 d-flex justify-content-between align-items-center">
                             <span class="small text-secondary text-truncate me-2">
                                 <i class="fa-regular fa-user me-1 text-purple"></i>
-                                @(item.ApplicationUser != null && !string.IsNullOrWhiteSpace(item.ApplicationUser.UserName) ? item.ApplicationUser.UserName : "Campus Member")
+                                @*@(item.ApplicationUser != null && !string.IsNullOrWhiteSpace(item.ApplicationUser.UserName) ? item.ApplicationUser.UserName : "Campus Member")*@
+                                Campus Member
                             </span>
 
                             <div class="d-flex gap-2 flex-shrink-0">

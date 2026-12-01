@@ -24,4 +24,6 @@ packages/
 *.mdf
 *.ldf
 
+db_backup/
+
 

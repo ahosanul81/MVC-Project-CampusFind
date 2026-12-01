@@ -16,7 +16,7 @@ namespace CampusFind.Models
         //public DbSet<ItemColor> ItemColors {  get; set; }
         //public DbSet<ItemClaim> ItemClaims {  get; set; }
 
-        public CampusFindDbContext() : base("DefaultConnection")
+        public CampusFindDbContext() : base("CampusFindDbContext")
         {
         }
 
@@ -29,13 +29,17 @@ namespace CampusFind.Models
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<ItemClaim>()
+                .HasRequired(x => x.FoundItem)
+                .WithMany()
+                .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<ItemClaim>()
+                .HasRequired(x => x.LostItem)
+                .WithMany()
+                .WillCascadeOnDelete(false);
+
             base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<ApplicationUser>().ToTable("AspNetUsers");
-
-            modelBuilder.Ignore<IdentityUserLogin>();
-            modelBuilder.Ignore<IdentityUserRole>();
-            modelBuilder.Ignore<IdentityUserClaim>();
         }
     }
 }

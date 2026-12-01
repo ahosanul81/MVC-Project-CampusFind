@@ -51,10 +51,8 @@ namespace CampusFind.Models
         [Required, StringLength(13), Display(Name ="Phone")]
         public string Phone { get; set; }
 
-        public string ReportedUserId { get; set; }
+        public string ReportedUserId { get; set; } = String.Empty;
 
-        [ForeignKey("ReportedUserId")]
-        public virtual ApplicationUser ApplicationUser { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }

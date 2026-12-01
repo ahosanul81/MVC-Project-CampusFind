@@ -20,6 +20,8 @@ namespace CampusFind.Controllers
                         .Include(i => i.Color)
                         .OrderByDescending(i => i.LostItemId)
                         .ToList();
+            var categories = db.Categories.ToList();
+            ViewBag.Categories = categories;
             return View(items);
         }
 

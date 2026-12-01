@@ -1,5 +1,7 @@
-﻿@{
+﻿@using CampusFind.Models.ViewModels;
+@{
     ViewBag.Title = "Home Page";
+    var recentReports = ViewBag.RecentReports as IEnumerable<RecentReportedVM>;
 }
 
 <main class=" bg-body-tertiary">
@@ -142,112 +144,75 @@
             </div>
         </div>
 
+
         <div class="row g-4">
-            <!-- LOST item 1 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="card bg-white h-100 border border-purple shadow-sm rounded-4 overflow-hidden">
-                    <div class="ratio ratio-16x9">
-                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&auto=format&fit=crop&q=60"
-                             class="object-fit-cover" alt="Lost phone" />
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                            <h5 class="card-title fw-bold text-dark fs-6 mb-0">iPhone 13 (blue)</h5>
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">
-                                <i class="fa-regular fa-circle-xmark me-1"></i>Lost
-                            </span>
+            @if (recentReports != null && recentReports.Any())
+            {
+                foreach (var i in recentReports)
+                {
+                    bool isLost = string.Equals(i.Status, "Lost", StringComparison.OrdinalIgnoreCase);
+                    string badgeClass = isLost
+                        ? "bg-danger-subtle text-danger border border-danger-subtle"
+                        : "bg-success-subtle text-success border border-success-subtle";
+                    string statusIcon = isLost ? "fa fa-times-circle-o" : "fa fa-check-circle-o";
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card bg-white h-100 border border-purple shadow-sm rounded-4 overflow-hidden">
+                            <div class="ratio ratio-16x9 bg-light">
+                                @if (!string.IsNullOrWhiteSpace(i.ImageUrl))
+                                {
+                                    <img src="@Url.Content(i.ImageUrl)"
+                                         class="object-fit-cover" alt="@i.ItemName" />
+                                }
+                                else
+                                {
+                                    <div class="d-flex flex-column justify-content-center align-items-center text-secondary">
+                                        <i class="fa fa-picture-o fa-2x mb-1"></i>
+                                        <span class="small">No Image</span>
+                                    </div>
+                                }
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h5 class="card-title fw-bold text-dark fs-6 mb-0">@i.ItemName</h5>
+                                    <span class="badge @badgeClass rounded-pill">
+                                        <i class="@statusIcon me-1"></i>@i.Status
+                                    </span>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    <div class="mb-1">
+                                        <i class="fa fa-map-marker text-purple me-1"></i> @i.Location
+                                    </div>
+                                    <div class="mb-1">
+                                        <i class="fa fa-calendar text-purple me-1"></i> @i.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(i.Category) || !string.IsNullOrWhiteSpace(i.Color))
+                                    {
+                                        <div>
+                                            <i class="fa fa-tag text-purple me-1"></i> @i.Category
+                                            @if (!string.IsNullOrWhiteSpace(i.Color))
+                                            {
+                                                <span>&bull; @i.Color</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                                <p class="text-secondary small mb-3 flex-grow-1">
+                                    <i class="fa fa-phone text-purple me-1"></i> @i.Phone
+                                </p>
+                                <a href="@Url.Action("Index", isLost ? "LostItem" : "FoundItem")"
+                                   class="btn bg-purple-subtle text-dark border border-purple btn-sm w-100 rounded-pill fw-semibold">
+                                    View Details
+                                </a>
+                            </div>
                         </div>
-                        <div class="small text-secondary mb-2">
-                            <div class="mb-1"><i class="fa-solid fa-location-dot text-purple me-1"></i> Library, 2nd floor</div>
-                            <div><i class="fa-regular fa-calendar text-purple me-1"></i> 2 hours ago</div>
-                        </div>
-                        <p class="text-secondary small mb-3 flex-grow-1">Blue case, lock screen with a dog photo. Please contact.</p>
-                        <a asp-page="/ItemDetails" class="btn bg-purple-subtle text-dark border border-purple btn-sm w-100 rounded-pill fw-semibold ">
-                            View Details
-                        </a>
                     </div>
-                </div>
+                }
+            }
+
             </div>
 
-            <!-- FOUND item 2 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="card bg-white h-100 border border-purple shadow-sm rounded-4 overflow-hidden">
-                    <div class="ratio ratio-16x9">
-                        <img src="https://images.unsplash.com/photo-1589728370782-4c1b1b0b4b9a?w=600&auto=format&fit=crop&q=60"
-                             class="object-fit-cover" alt="Found keys" />
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                            <h5 class="card-title fw-bold text-dark fs-6 mb-0">Key bunch with owl charm</h5>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">
-                                <i class="fa-regular fa-circle-check me-1"></i>Found
-                            </span>
-                        </div>
-                        <div class="small text-secondary mb-2">
-                            <div class="mb-1"><i class="fa-solid fa-location-dot text-purple me-1"></i> Student Union lobby</div>
-                            <div><i class="fa-regular fa-calendar text-purple me-1"></i> 5 hours ago</div>
-                        </div>
-                        <p class="text-secondary small mb-3 flex-grow-1">Found on a table. Has a small owl keychain. Claim at front desk.</p>
-                        <a asp-page="/ItemDetails" class="btn bg-purple-subtle text-dark border border-purple btn-sm w-100 rounded-pill fw-semibold">
-                            View Details
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- LOST item 3 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="card bg-white h-100 border border-purple shadow-sm rounded-4 overflow-hidden">
-                    <div class="ratio ratio-16x9">
-                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=60"
-                             class="object-fit-cover" alt="Lost notebook" />
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                            <h5 class="card-title fw-bold text-dark fs-6 mb-0">Black Moleskine notebook</h5>
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">
-                                <i class="fa-regular fa-circle-xmark me-1"></i>Lost
-                            </span>
-                        </div>
-                        <div class="small text-secondary mb-2">
-                            <div class="mb-1"><i class="fa-solid fa-location-dot text-purple me-1"></i> Engineering building, room 204</div>
-                            <div><i class="fa-regular fa-calendar text-purple me-1"></i> Yesterday</div>
-                        </div>
-                        <p class="text-secondary small mb-3 flex-grow-1">Has a sticker of a rocket on the cover. Very important notes inside.</p>
-                        <a asp-page="/ItemDetails" class="btn bg-purple-subtle text-dark border border-purple btn-sm w-100 rounded-pill fw-semibold">
-                            View Details
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FOUND item 4 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="card bg-white h-100 border border-purple shadow-sm rounded-4 overflow-hidden">
-                    <div class="ratio ratio-16x9">
-                        <img src="https://images.unsplash.com/photo-1585855657067-2c208785f6f4?w=600&auto=format&fit=crop&q=60"
-                             class="object-fit-cover" alt="Found water bottle" />
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                            <h5 class="card-title fw-bold text-dark fs-6 mb-0">Hydro Flask (white)</h5>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">
-                                <i class="fa-regular fa-circle-check me-1"></i>Found
-                            </span>
-                        </div>
-                        <div class="small text-secondary mb-2">
-                            <div class="mb-1"><i class="fa-solid fa-location-dot text-purple me-1"></i> Gym, near lockers</div>
-                            <div><i class="fa-regular fa-calendar text-purple me-1"></i> 30 min ago</div>
-                        </div>
-                        <p class="text-secondary small mb-3 flex-grow-1">White bottle with a small dent on the bottom. Left at the water fountain.</p>
-                        <a asp-page="/ItemDetails" class="btn bg-purple-subtle text-dark border border-purple btn-sm w-100 rounded-pill fw-semibold">
-                            View Details
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+</section>
 
     <!-- ==================== HOW IT WORKS ==================== -->
     <section class="bg-white   py-5 my-5">
@@ -308,10 +273,10 @@
                     <p class="mb-0 text-white-50">Post it in seconds — it's free and helps the whole campus.</p>
                 </div>
                 <div class="col-lg-auto d-flex flex-wrap gap-2">
-                    <a asp-page="/Report" asp-route-type="Lost" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+                    <a href="@Url.Action("Create","LostItem")" asp-page="/Report" asp-route-type="Lost" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
                         Report Lost
                     </a>
-                    <a asp-page="/Report" asp-route-type="Found" class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
+                    <a href="@Url.Action("Create","FoundItem")" asp-page="/Report" asp-route-type="Found" class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
                         <i class="fa-solid fa-plus me-2"></i>Report Found
                     </a>
                 </div>
@@ -329,10 +294,10 @@
             // Inject smooth transition style for .navbar from JS
             const navStyle = document.createElement("style");
             navStyle.textContent = `
-                        .navbar {
-                            transition: background-color 0.3s ease, box-shadow 0.3s ease;
-                        }
-                    `;
+                            .navbar {
+                                transition: background-color 0.3s ease, box-shadow 0.3s ease;
+                            }
+                        `;
             document.head.appendChild(navStyle);
 
             const navbar = document.querySelector(".navbar");
