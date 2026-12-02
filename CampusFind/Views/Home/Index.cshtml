@@ -27,25 +27,32 @@
                     </p>
 
                     <!-- Search bar -->
-                    <form asp-page="/Items" method="get"
-                          class="bg-white p-2 rounded-pill shadow-lg mb-4 w-100">
+                    @Html.BeginForm("Index", "LostItem", FormMethod.Get, new {@class = "" }){ 
 
-                        <div class="input-group align-items-center">
-                            <span class="input-group-text bg-transparent border-0 text-purple ps-3">
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </span>
+                        <div class = "bg-white p-2 rounded-pill shadow-lg mb-4 w-100">
 
-                            <input type="text" name="query"
-                                   class="form-control border-0 shadow-none"
-                                   placeholder="Search for a lost phone, ID card, keys…"
-                                   aria-label="Search lost and found items" />
+                            <div class="input-group align-items-center">
+                                <span class="input-group-text bg-transparent border-0 text-purple ps-3">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </span>
 
-                            <button class="btn hero-search-btn rounded-pill px-4 fw-semibold ms-1"
-                                    type="submit">
-                                Search
-                            </button>
+                                <input type="text" name="search"
+                                       class="form-control border-0 shadow-none"
+                                       placeholder="Search for a lost phone, ID card, keys…"
+                                       aria-label="Search lost and found items" />
+
+                                <button  class="btn hero-search-btn rounded-pill px-4 fw-semibold ms-1"
+                                        type="submit">
+                                    Search
+                                </button>
+                            </div>
                         </div>
-                    </form>
+                        
+                    }
+
+
+
+          
 
                     <!-- Stats -->
                     <div class="d-flex flex-wrap gap-2">
@@ -125,22 +132,27 @@
     <!-- ==================== RECENT ITEMS ==================== -->
     <section class="container py-3">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-            <div>
-                <h2 class="fw-bold text-dark h3 mb-1">
-                    <i class="fa-solid fa-clock-rotate-left text-purple me-2"></i>Recently reported
-                </h2>
-                <p class="text-secondary mb-0">The latest lost &amp; found items on campus</p>
+            <div class="mx-auto">
+                <div>
+
+                    <h2 class="fw-bold text-dark h3 mb-1">
+                        <i class="fa-solid fa-clock-rotate-left text-purple me-2"></i>Recently reported
+                    </h2>
+                    <p class="text-secondary mb-0">The latest lost &amp; found items on campus</p>
+                </div>
+ 
             </div>
+
             <div class="d-flex flex-wrap gap-2">
-                <a asp-page="/Items" asp-route-type="Lost" class="btn btn-outline-danger rounded-pill btn-sm px-3">
+                @*<a href="@Url.Action("Index", "Home", new { param = LostItemStatus.Lost })" class="btn btn-outline-danger rounded-pill btn-sm px-3">
                     Lost Only
                 </a>
-                <a asp-page="/Items" asp-route-type="Found" class="btn btn-outline-success rounded-pill btn-sm px-3">
+                <a asp-page="@Url.Action("Index","Home", new { param = LostItemStatus.Lost })" class="btn btn-outline-success rounded-pill btn-sm px-3">
                     Found Only
-                </a>
-                <a asp-page="/Items" class="btn bg-purple text-white rounded-pill btn-sm px-3 fw-semibold">
-                    View all <i class="fa-solid fa-arrow-right ms-1"></i>
-                </a>
+                </a>*@
+                @*<a asp-page="/Items" class="btn bg-purple text-white rounded-pill btn-sm px-3 fw-semibold">
+                    View all <i class="fa fa-arrow-right ms-1"></i>
+                </a>*@
             </div>
         </div>
 
@@ -277,7 +289,7 @@
                         Report Lost
                     </a>
                     <a href="@Url.Action("Create","FoundItem")" asp-page="/Report" asp-route-type="Found" class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
-                        <i class="fa-solid fa-plus me-2"></i>Report Found
+                       Report Found
                     </a>
                 </div>
             </div>

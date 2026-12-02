@@ -2,61 +2,150 @@
 @model LoginViewModel
 @{
     ViewBag.Title = "Log in";
+    ViewBag.NavBg = "bg-purple";
 }
 
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <div class="row">
-        <div class="col-md-8">
-            <section id="loginForm">
-                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
-                {
-                    @Html.AntiForgeryToken()
-                    <h4>Use a local account to log in.</h4>
-                    <hr />
-                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                    <div class="row">
-                        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 col-form-label" })
-                        <div class="col-md-10">
-                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
-                        </div>
+<style>
+    .cf-text-purple {
+        color: #5b21b6;
+    }
+
+    .cf-bg-purple {
+        background-color: #5b21b6;
+    }
+
+    .cf-bg-light-purple {
+        background-color: #f3e8ff;
+    }
+
+    .cf-border-purple {
+        border-color: #5b21b6 !important;
+    }
+
+    .cf-border-light-purple {
+        border-color: #ddd6fe !important;
+    }
+
+    .cf-btn-purple {
+        background-color: #5b21b6;
+        border-color: #5b21b6;
+        color: #ffffff;
+    }
+
+        .cf-btn-purple:hover,
+        .cf-btn-purple:focus {
+            background-color: #4c1d95;
+            border-color: #4c1d95;
+            color: #ffffff;
+        }
+
+    .cf-input:focus {
+        border-color: #5b21b6 !important;
+        box-shadow: 0 0 0 0.2rem rgba(91, 33, 182, 0.15);
+    }
+</style>
+
+<main aria-labelledby="title" class="container py-5 mt-5">
+    <div class="row justify-content-center g-4">
+
+        <!-- Main Local Login Card -->
+        <div class="col-12 col-md-8 col-lg-6">
+            <section id="loginForm" class="card bg-white text-dark border cf-border-light-purple rounded-4 shadow-sm overflow-hidden">
+
+                <div class="card-header cf-bg-light-purple border-bottom cf-border-light-purple px-4 py-3 d-flex align-items-center justify-content-between">
+                    <div>
+                        <h2 id="title" class="h4 fw-bold cf-text-purple mb-0">
+                            <i class="fa fa-sign-in me-2"></i>@ViewBag.Title
+                        </h2>
+                        <small class="text-secondary">Use a local account to log in to CampusFind</small>
                     </div>
-                    <div class="row">
-                        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 col-form-label" })
-                        <div class="col-md-10">
-                            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
-                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="offset-md-2 col-md-10">
-                            <div class="checkbox">
-                                @Html.CheckBoxFor(m => m.RememberMe)
-                                @Html.LabelFor(m => m.RememberMe)
+                    <span class="badge bg-white cf-text-purple border cf-border-light-purple rounded-pill px-3 py-2">
+                        <i class="fa fa-lock me-1"></i>Account
+                    </span>
+                </div>
+
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger small rounded-3 py-2 px-3" })
+
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Email, new { @class = "form-label small fw-semibold cf-text-purple" })
+                            <div class="input-group">
+                                <span class="input-group-text cf-bg-light-purple cf-text-purple border cf-border-light-purple">
+                                    <i class="fa fa-envelope-o"></i>
+                                </span>
+                                @Html.TextBoxFor(m => m.Email, new
+                                {
+                                    @class = "form-control bg-white text-dark border cf-border-light-purple cf-input",
+                                    placeholder = "name@campus.edu"
+                                })
                             </div>
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small mt-1 d-block" })
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="offset-md-2 col-md-10">
-                            <input type="submit" value="Log in" class="btn btn-outline-dark" />
+
+                        <!-- Password Field -->
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Password, new { @class = "form-label small fw-semibold cf-text-purple" })
+                            <div class="input-group">
+                                <span class="input-group-text cf-bg-light-purple cf-text-purple border cf-border-light-purple">
+                                    <i class="fa fa-key"></i>
+                                </span>
+                                @Html.PasswordFor(m => m.Password, new
+                                {
+                                    @class = "form-control bg-white text-dark border cf-border-light-purple cf-input",
+                                    placeholder = "Enter your password"
+                                })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small mt-1 d-block" })
                         </div>
-                    </div>
-                    <p>
-                        @Html.ActionLink("Register as a new user", "Register")
-                    </p>
-                    @* Enable this once you have account confirmation enabled for password reset functionality
-                        <p>
-                            @Html.ActionLink("Forgot your password?", "ForgotPassword")
-                        </p>*@
-                }
+
+                        <!-- Remember Me -->
+                        <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="form-check">
+                                @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input cf-border-purple" })
+                                @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label small text-secondary" })
+                            </div>
+
+                            @* Enable once account confirmation is configured:
+                                @Html.ActionLink("Forgot password?", "ForgotPassword", null, new { @class = "small cf-text-purple text-decoration-none fw-semibold" })
+                            *@
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn cf-btn-purple fw-semibold py-2 rounded-3 shadow-sm">
+                                <i class="fa fa-sign-in me-2"></i>Log in
+                            </button>
+                        </div>
+
+                        <!-- Register Link -->
+                        <div class="text-center pt-2 border-top cf-border-light-purple small">
+                            <span class="text-secondary">New to CampusFind?</span>
+                            @Html.ActionLink("Register as a new user", "Register", null, new { @class = "fw-semibold cf-text-purple text-decoration-none ms-1" })
+                        </div>
+                    }
+                </div>
             </section>
         </div>
-        <div class="col-md-4">
-            <section id="socialLoginForm">
-                @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+
+        <!-- External / Social Login Column -->
+        <div class="col-12 col-md-8 col-lg-4">
+            <section id="socialLoginForm" class="card bg-white text-dark border cf-border-light-purple rounded-4 shadow-sm overflow-hidden">
+                <div class="card-header cf-bg-light-purple border-bottom cf-border-light-purple px-4 py-3">
+                    <h3 class="h6 fw-bold cf-text-purple mb-0">
+                        <i class="fa fa-external-link me-2"></i>Other Sign-In Options
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+                </div>
             </section>
         </div>
+
     </div>
 </main>
 

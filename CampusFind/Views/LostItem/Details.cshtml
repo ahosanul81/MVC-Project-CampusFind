@@ -1,0 +1,294 @@
+﻿@model CampusFind.Models.ViewModels.LostItemDetailsVM
+@using CampusFind.Models
+@using CampusFind.Models.ViewModels
+@using System.Linq
+
+@{
+    var item = Model.LostItem;
+    var matches = (Model.MatchingFoundItems ?? new List<FoundItemMatchVM>())
+        .OrderByDescending(m => m.MatchPercentage)
+        .ToList();
+
+    ViewBag.Title = item != null ? item.ItemName + " - Lost Item Details" : "Lost Item Details";
+    ViewBag.NavBg = "bg-purple";
+
+    string lostStatusBadgeClass;
+    switch (item.Status)
+    {
+        case LostItemStatus.Found:
+            lostStatusBadgeClass = "bg-success text-white";
+            break;
+        case LostItemStatus.Claimed:
+        case LostItemStatus.Delivered:
+            lostStatusBadgeClass = "cf-bg-purple text-white";
+            break;
+        case LostItemStatus.Closed:
+            lostStatusBadgeClass = "bg-secondary text-white";
+            break;
+        default:
+            lostStatusBadgeClass = "bg-danger text-white";
+            break;
+    }
+}
+
+<style>
+    /* Minimal purple classes for the Lost Item column */
+    .cf-text-purple {
+        color: #5b21b6;
+    }
+
+    .cf-bg-purple {
+        background-color: #5b21b6;
+    }
+
+    .cf-bg-light-purple {
+        background-color: #f3e8ff;
+    }
+
+    .cf-border-purple {
+        border-color: #5b21b6 !important;
+    }
+
+    .cf-border-light-purple {
+        border-color: #ddd6fe !important;
+    }
+</style>
+
+<main class="container py-5 mt-5">
+
+    <!-- Top Navigation Bar -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-3 border-bottom cf-border-light-purple">
+        <a href="@Url.Action("Index", "LostItem")" class="btn btn-light cf-text-purple border cf-border-purple fw-semibold rounded-3">
+            <i class="fa fa-arrow-left me-2"></i>Back to Lost Items
+        </a>
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+        <!-- LEFT COLUMN: Lost Item Details (Purple / Light Purple / White) -->
+        <div class="col-12 col-lg-6">
+            <article class="card bg-white text-dark border cf-border-light-purple rounded-4 shadow-sm overflow-hidden">
+
+                <div class="card-header cf-bg-light-purple border-bottom cf-border-light-purple px-4 py-3 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold cf-text-purple">
+                        <i class="fa fa-search me-2"></i>Lost Item Details
+                    </span>
+                    <span class="badge @lostStatusBadgeClass rounded-pill px-3 py-2">
+                        @item.Status
+                    </span>
+                </div>
+
+                <div class="cf-bg-light-purple border-bottom cf-border-light-purple ratio ratio-16x9">
+                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                    {
+                        <img src="@Url.Content(item.ImageUrl)" alt="@item.ItemName" class="w-100 h-100 object-fit-cover" />
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-column align-items-center justify-content-center cf-text-purple">
+                            <i class="fa fa-picture-o fa-3x mb-2"></i>
+                            <span class="small fw-semibold">No Photo Provided</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <span class="badge cf-bg-light-purple cf-text-purple border cf-border-light-purple rounded-pill px-3 py-1 fw-semibold">
+                            <i class="fa fa-tag me-1"></i>@(item.Category != null ? item.Category.CategoryName : "General")
+                        </span>
+                        <small class="text-secondary">
+                            <i class="fa fa-calendar-o me-1 cf-text-purple"></i>Lost on @item.LostDate.ToString("MMM dd, yyyy")
+                        </small>
+                    </div>
+
+                    <h1 class="h3 fw-bold text-dark mb-3">@item.ItemName</h1>
+
+                    <div class="mb-4">
+                        <h2 class="h6 fw-bold cf-text-purple text-uppercase small mb-1">Description</h2>
+                        @if (!string.IsNullOrWhiteSpace(item.Description))
+                        {
+                            <p class="text-secondary mb-0">@item.Description</p>
+                        }
+                        else
+                        {
+                            <p class="text-secondary fst-italic mb-0">No additional description provided.</p>
+                        }
+                    </div>
+
+                    <div class="cf-bg-light-purple bg-opacity-50 border cf-border-light-purple rounded-3 p-3">
+                        <div class="row g-3 small">
+                            <div class="col-12 col-sm-6">
+                                <div class="fw-semibold text-dark mb-1">
+                                    <i class="fa fa-map-marker cf-text-purple me-1"></i>Location
+                                </div>
+                                <div class="text-secondary">
+                                    @(string.IsNullOrWhiteSpace(item.Location) ? "Not specified" : item.Location)
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="fw-semibold text-dark mb-1">
+                                    <i class="fa fa-paint-brush cf-text-purple me-1"></i>Major Color
+                                </div>
+                                <div class="text-secondary">
+                                    @(item.Color != null ? item.Color.ColorName : "N/A")
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="fw-semibold text-dark mb-1">
+                                    <i class="fa fa-phone cf-text-purple me-1"></i>Contact Phone
+                                </div>
+                                <div class="text-secondary">@item.Phone</div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="fw-semibold text-dark mb-1">
+                                    <i class="fa fa-clock-o cf-text-purple me-1"></i>Reported
+                                </div>
+                                <div class="text-secondary">@item.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</div>
+                            </div>
+
+                            @if (item.ItemColors != null && item.ItemColors.Any())
+                            {
+                                <div class="col-12">
+                                    <div class="fw-semibold text-dark mb-1">
+                                        <i class="fa fa-th cf-text-purple me-1"></i>Additional Colors
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @foreach (var ic in item.ItemColors)
+                                        {
+                                            <span class="badge bg-white cf-text-purple border cf-border-light-purple rounded-pill px-2 py-1">
+                                                @(ic.Color != null ? ic.Color.ColorName : "Color #" + ic.ColorId)
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-top cf-border-light-purple px-4 py-3 d-flex justify-content-between align-items-center small text-secondary">
+                    <span>
+                        <i class="fa fa-user-o me-1 cf-text-purple"></i>
+                        @(string.IsNullOrWhiteSpace(item.ReportedUserId) ? "Campus Member" : item.ReportedUserId)
+                    </span>
+                    <span>ID #@item.LostItemId</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- RIGHT COLUMN: Matching Found Items (Green / Light Green / White) -->
+        <div class="col-12 col-lg-6">
+            <section aria-label="Matching found items" class="card bg-white text-dark border border-success-subtle rounded-4 shadow-sm overflow-hidden">
+
+                <div class="card-header bg-success-subtle border-bottom border-success-subtle px-4 py-3 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-success">
+                        <i class="fa fa-check-circle me-2"></i>Potential Matching Found Items
+                    </span>
+                    <span class="badge bg-success text-white rounded-pill px-3 py-2">
+                        @matches.Count @(matches.Count == 1 ? "Match" : "Matches")
+                    </span>
+                </div>
+
+                <div class="card-body p-4">
+                    @if (matches.Any())
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var entry in matches)
+                            {
+                                var found = entry.FoundItem;
+                                int pct = entry.MatchPercentage < 0 ? 0 : (entry.MatchPercentage > 100 ? 100 : entry.MatchPercentage);
+
+                                <div class="card bg-white border border-success-subtle rounded-4 shadow-sm overflow-hidden">
+                                    <div class="row g-0">
+                                        <div class="col-12 col-sm-4 bg-success-subtle d-flex align-items-center justify-content-center">
+                                            @if (!string.IsNullOrWhiteSpace(found.ImageUrl))
+                                            {
+                                                <img src="@Url.Content(found.ImageUrl)" alt="@found.ItemName" class="w-100 h-100 object-fit-cover" />
+                                            }
+                                            else
+                                            {
+                                                <div class="text-center text-success p-3">
+                                                    <i class="fa fa-picture-o fa-2x mb-1"></i>
+                                                    <div class="small fw-semibold">No Photo</div>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <div class="col-12 col-sm-8">
+                                            <div class="card-body p-3">
+                                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                                    <h3 class="h6 fw-bold text-dark mb-0">@found.ItemName</h3>
+                                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1">
+                                                        @found.Status
+                                                    </span>
+                                                </div>
+
+                                                <div class="mb-2">
+                                                    <div class="d-flex justify-content-between align-items-center small mb-1">
+                                                        <span class="fw-semibold text-success">Match Score</span>
+                                                        <span class="fw-bold text-success">@pct%</span>
+                                                    </div>
+                                                    <div class="progress bg-success-subtle rounded-pill" style="height: 10px;">
+                                                        <div class="progress-bar bg-success"
+                                                             role="progressbar"
+                                                             style="width: @pct%;"
+                                                             aria-valuenow="@pct"
+                                                             aria-valuemin="0"
+                                                             aria-valuemax="100"></div>
+                                                    </div>
+                                                </div>
+
+                                                <ul class="list-unstyled small text-secondary mb-3 d-flex flex-column gap-1">
+                                                    <li>
+                                                        <i class="fa fa-map-marker text-success me-1"></i>
+                                                        <strong class="text-dark">Location:</strong> @found.Location
+                                                    </li>
+                                                    <li>
+                                                        <i class="fa fa-calendar-o text-success me-1"></i>
+                                                        <strong class="text-dark">Found:</strong> @found.FoundDate.ToString("MMM dd, yyyy")
+                                                    </li>
+                                                    <li>
+                                                        <i class="fa fa-paint-brush text-success me-1"></i>
+                                                        <strong class="text-dark">Color:</strong> @(found.Color != null ? found.Color.ColorName : "N/A")
+                                                    </li>
+                                                </ul>
+
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="small text-secondary">
+                                                        <i class="fa fa-phone text-success me-1"></i>@found.Phone
+                                                    </span>
+
+                                                    <a href="@Url.Action("Details", "FoundItem", new { id = found.FoundItemId })"
+                                                       class="btn btn-sm btn-success fw-semibold px-3 rounded-pill">
+                                                        <i class="fa fa-eye me-1"></i>Details
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 px-3 bg-success-subtle bg-opacity-50 border border-success-subtle rounded-4">
+                            <div class="bg-white text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3 border border-success-subtle" style="width: 56px; height: 56px;">
+                                <i class="fa fa-search-minus fa-lg"></i>
+                            </div>
+                            <h3 class="h6 fw-bold text-success">No Matching Found Items Yet</h3>
+                            <p class="text-secondary small mb-0">
+                                We will highlight potential matches here as new found items are reported.
+                            </p>
+                        </div>
+                    }
+                </div>
+            </section>
+        </div>
+
+    </div>
+</main>

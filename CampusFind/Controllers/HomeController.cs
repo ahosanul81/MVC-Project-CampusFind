@@ -18,6 +18,7 @@ namespace CampusFind.Controllers
                                 .Include(x => x.Color)
                                 .Include(x => x.ItemColors)
                                 .OrderByDescending(x => x.CreatedAt)
+                                .Take(2)
                                 .ToList();
 
             var foundItems = db.FoundItems
@@ -25,8 +26,9 @@ namespace CampusFind.Controllers
                                 .Include(x => x.Color)
                                 .Include(x => x.ItemColors)
                                 .OrderByDescending(x => x.CreatedAt)
+                                .Take(2)
                                 .ToList();
-
+          
             List<RecentReportedVM> r = new List<RecentReportedVM>();
             int maxCount = Math.Max(lostItems.Count, foundItems.Count);
 

@@ -176,7 +176,6 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\LostItemController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -191,10 +190,9 @@
       <DependentUpon>202612011424035_ScriptCampusFind.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\CampusFind\Configuration.cs" />
-    <Compile Include="Models\Category.cs" />
     <Compile Include="Models\CampusFindDbContext.cs" />
-    <Compile Include="Models\ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\Color.cs" />
     <Compile Include="Models\FoundItem.cs" />
     <Compile Include="Models\IdentityModels.cs" />
@@ -202,7 +200,11 @@
     <Compile Include="Models\ItemColor.cs" />
     <Compile Include="Models\LostItem.cs" />
     <Compile Include="Models\ViewModels\AccountViewModels.cs" />
+    <Compile Include="Models\ViewModels\FoundItemDetailsVM.cs" />
+    <Compile Include="Models\ViewModels\FoundItemMatchVM.cs" />
     <Compile Include="Models\ViewModels\FoundItemVM.cs" />
+    <Compile Include="Models\ViewModels\LostItemDetailsVM.cs" />
+    <Compile Include="Models\ViewModels\LostItemMatchVM.cs" />
     <Compile Include="Models\ViewModels\LostItemVM.cs" />
     <Compile Include="Models\ViewModels\ManageViewModels.cs" />
     <Compile Include="Models\ViewModels\RecentReportedVM.cs" />
@@ -305,6 +307,8 @@
     <Content Include="Views\Color\Index.cshtml" />
     <Content Include="Views\FoundItem\Index.cshtml" />
     <Content Include="Views\FoundItem\Create.cshtml" />
+    <Content Include="Views\LostItem\Details.cshtml" />
+    <Content Include="Views\FoundItem\Details.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

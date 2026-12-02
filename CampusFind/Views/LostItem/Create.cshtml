@@ -1,11 +1,15 @@
 ﻿@model CampusFind.Models.ViewModels.LostItemVM
 @using CampusFind.Models
 @{
-    ViewBag.Title = "Create";
+    ViewBag.Title = "Add New Lost Item ";
     ViewBag.NavBg = "bg-purple";
 }
 
 <main aria-labelledby="title" class="container py-5 mt-5">
+ 
+    <a href="@Url.Action("Index", "LostItem")" class="btn btn-light bg-light-purple text-success border border-success fw-semibold rounded-3">
+        <i class="fa fa-arrow-left me-2"></i>Back to List
+    </a>
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-8">
             <div class="card bg-white text-dark border border-1 border-purple shadow-sm rounded-4 overflow-hidden">
@@ -15,16 +19,14 @@
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div class="d-flex align-items-center gap-3">
                             <span class="bg-purple text-white rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
-                                <i class="fa-solid fa-plus"></i>
+                                <i class="fa fa-plus"></i>
                             </span>
                             <div>
                                 <h1 id="title" class="h4 mb-0 fw-bold text-purple">@ViewBag.Title</h1>
                                 <p class="small text-secondary mb-0">Provide accurate details so finders and campus hubs can identify your item.</p>
                             </div>
                         </div>
-                        <a href="@Url.Action("Index", "LostItem")" class="btn btn-sm bg-white text-purple border border-purple rounded-pill px-3 fw-semibold">
-                            <i class="fa-solid fa-arrow-left me-1"></i>Back to List
-                        </a>
+
                     </div>
                 </div>
 
@@ -32,14 +34,14 @@
                 <div class="card-body bg-white p-4 p-sm-5">
                     <div id="msg"></div>
                     @using (Ajax.BeginForm(
-                        "Create", 
+                        "Create",
                         "LostItem",
                         new AjaxOptions
                         {
-                           HttpMethod= "POST",
-                           InsertionMode= InsertionMode.Replace,
-                           UpdateTargetId="msg",
-                           OnComplete ="ClearAll"
+                            HttpMethod = "POST",
+                            InsertionMode = InsertionMode.Replace,
+                            UpdateTargetId = "msg",
+                            OnComplete = "ClearAll"
 
                         },
                         new { enctype = "multipart/form-data", role = "form" }
@@ -132,9 +134,9 @@
                                 <label for="pictureFile" class="col-form-label fw-semibold text-dark py-0">Picture</label>
                             </div>
                             <div class="col-lg-10 col-sm-8">
-                                @Html.TextBoxFor(p => p.ImageFile, new {@class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", type= "file" })
+                                @Html.TextBoxFor(p => p.ImageFile, new { @class = "form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2", type = "file" })
                                 @*<input type="file" id="pictureFile" name="pictureFile" accept="image/*"
-                                       class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" />*@
+                                    class="form-control bg-white text-dark border border-light-purple cf-purple-input rounded-3 px-3 py-2" />*@
                                 <div class="form-text text-secondary small mt-1">
                                     Optional. Upload a clear photo (JPG, PNG, WEBP).
                                 </div>
@@ -155,11 +157,11 @@
                         <!-- Submit Row -->
                         <div class="row pt-2 border-top border-light-purple">
                             <div class="col-4 text-lg-end col-sm-8 offset-sm-4 d-flex gap-2 pt-3">
-                                <a href="@Url.Action("Index", "LostItems")" class="btn bg-light-purple text-dark border border-light-purple fw-semibold px-4 py-2 rounded-3">
+                                <a href="@Url.Action("Index", "LostItem")" class="btn bg-light-purple text-dark border border-light-purple fw-semibold px-4 py-2 rounded-3">
                                     Cancel
                                 </a>
                                 <button type="submit" class="col-8 btn bg-purple text-white border border-purple fw-semibold px-4 py-2 rounded-3 cf-purple-btn flex-grow-1">
-                                    <i class="fa-solid fa-check me-1"></i>Post Lost Item
+                                    <i class="fa fa-check me-1"></i>Post Lost Item
                                 </button>
                             </div>
                         </div>
