@@ -9,7 +9,7 @@
     @Scripts.Render("~/bundles/modernizr")
     <link href="~/Content/font-awesome.css" rel="stylesheet" />
     <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
-
+    @RenderSection("styles", required: false)
 </head>
 
 <body>
@@ -82,10 +82,10 @@
                         The central lost &amp; found hub for students and faculty. Report misplaced essentials, browse found items, and reunite safely across campus.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="@Url.Action("ReportLost", "Items")" class="btn btn-sm bg-purple text-white border border-purple-subtle rounded-pill px-3 fw-semibold cf-auth-btn">
-                            <i class="fa-solid fa-plus me-1"></i> Report Item
+                        <a href="@Url.Action("Index", "LostItem")" class="btn btn-sm bg-purple text-white border border-purple-subtle rounded-pill px-3 fw-semibold cf-auth-btn">
+                            <i class="fa fa-plus me-1"></i> Report Item
                         </a>
-                        <a href="@Url.Action("Index", "Items")" class="btn btn-sm bg-purple-subtle text-dark border border-purple rounded-pill px-3 fw-semibold cf-auth-btn">
+                        <a href="@Url.Action("Index", "LostItem")" class="btn btn-sm bg-purple-subtle text-dark border border-purple rounded-pill px-3 fw-semibold cf-auth-btn">
                             Browse All
                         </a>
                     </div>
@@ -136,17 +136,17 @@
                         Found an ID card or high-value item? Drop it off at any campus handover hub or reach out directly.
                     </p>
                     <div class="small text-white-50 mb-3">
-                        <i class="fa-regular fa-envelope text-purple me-2"></i>support@campusfind.edu
+                        <i class="fa fa-envelope text-purple me-2"></i>support@campusfind.edu
                     </div>
                     <div class="d-flex gap-2">
                         <a href="#" aria-label="Facebook" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
-                            <i class="fa-brands fa-facebook-f"></i>
+                            <i class="fa fa-facebook-f"></i>
                         </a>
                         <a href="#" aria-label="Instagram" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
-                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa fa-instagram"></i>
                         </a>
                         <a href="#" aria-label="GitHub" class="btn btn-sm bg-purple bg-opacity-25 text-white border border-purple rounded-circle d-inline-flex align-items-center justify-content-center cf-auth-btn" style="width: 34px; height: 34px;">
-                            <i class="fa-brands fa-github"></i>
+                            <i class="fa fa-github"></i>
                         </a>
                     </div>
                 </div>

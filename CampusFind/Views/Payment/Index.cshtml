@@ -1,0 +1,108 @@
+﻿@model CampusFind.Models.ViewModels.PaymentVM
+@{
+    ViewBag.Title = "bKash Checkout";
+    ViewBag.NavBg = "bg-purple";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <!-- This container will be replaced by _PaymentSuccess partial view -->
+        <div class="col-md-6 col-lg-5" id="paymentCardContainer">
+            <div class="card shadow-sm border-0 rounded-3">
+
+                <!-- Header with bKash Branding -->
+                <div class="card-header text-white text-center py-3" style="background-color: #E2136E;">
+                    <h5 class="mb-0 fw-bold">Complete Your Payment</h5>
+                    <small class="opacity-75">Secured by bKash Payment Gateway</small>
+                </div>
+
+                <div class="card-body p-4">
+                    @if (TempData["PaymentError"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>Payment Failed:</strong> @TempData["PaymentError"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Order Summary -->
+                    <div class="bg-light p-3 rounded mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Item Name</span>
+                            <span class="fw-semibold">@Model.ItemName</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Customer</span>
+                            <span>Ahosanul Islam</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold fs-6">Total Payable</span>
+                            <span class="fw-bold fs-4" style="color: #E2136E;">৳ @Model.Amount.ToString("N2")</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Initiation Form -->
+                    @using (Html.BeginForm("MakePayment", "Payment", FormMethod.Post, new { id = "bkashPaymentForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.FoundItemId)
+                        @Html.HiddenFor(m => m.ItemName)
+                        @Html.HiddenFor(m => m.Amount)
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                            <label class="form-check-label small text-muted" for="termsCheck">
+                                I agree to the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and <a href="/refund-policy" target="_blank">Refund Policy</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="btnPayBkash" class="btn w-100 py-2 text-white fw-bold d-flex align-items-center justify-content-center gap-2" style="background-color: #E2136E;">
+                            <span id="btnText">Pay ৳@Model.Amount.ToString("N2") with bKash</span>
+                            <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        </button>
+                    }
+                </div>
+
+                <div class="card-footer bg-white text-center py-3 border-top-0">
+                    <small class="text-muted">
+                        You will be redirected to the official bKash gateway to enter your wallet number, OTP, and PIN.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        document.getElementById('bkashPaymentForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent full page reload
+
+            const form = this;
+            const btn = document.getElementById('btnPayBkash');
+            btn.disabled = true;
+            document.getElementById('btnText').textContent = 'Processing bKash Payment...';
+            document.getElementById('btnSpinner').classList.remove('d-none');
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Payment request failed');
+                return response.text();
+            })
+            .then(partialHtml => {
+                // Inject the _PaymentSuccess partial view into the card container
+                document.getElementById('paymentCardContainer').innerHTML = partialHtml;
+            })
+            .catch(error => {
+                btn.disabled = false;
+                document.getElementById('btnText').textContent = 'Pay ৳@Model.Amount.ToString("N2") with bKash';
+                document.getElementById('btnSpinner').classList.add('d-none');
+                alert('Something went wrong. Please try again.');
+            });
+        });
+    </script>
+}

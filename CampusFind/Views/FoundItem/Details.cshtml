@@ -120,7 +120,7 @@
                                 <div class="fw-semibold text-dark mb-1">
                                     <i class="fa fa-phone text-success me-1"></i>Contact Phone
                                 </div>
-                                <div class="text-secondary">@item.Phone</div>
+                                <div class="text-secondary">**********</div>
                             </div>
 
                             <div class="col-12 col-sm-6">
@@ -155,6 +155,12 @@
                         <i class="fa fa-user-o me-1 text-success"></i>
                         @(string.IsNullOrWhiteSpace(item.ReportedUserId) ? "Campus Member" : item.ReportedUserId)
                     </span>
+
+                    <div>
+                        <a href="@Url.Action("Index", "Payment")"  class="bg-success text-white rounded-4 px-3 py-1 border border-0" >Get Contact number</a>
+
+                      
+                    </div>
 
                 </div>
             </article>
@@ -239,13 +245,14 @@
 
                                                 <div class="d-flex justify-content-between align-items-center">
                                                     <span class="small text-secondary">
-                                                        <i class="fa fa-phone text-success me-1"></i>@lost.Phone
+                                                        <i class="fa fa-phone text-success me-1"></i>***********
                                                     </span>
 
                                                     <a href="@Url.Action("Details", "LostItem", new { id = lost.LostItemId })"
                                                        class="btn btn-sm btn-success fw-semibold px-3 rounded-pill">
                                                         <i class="fa fa-eye me-1"></i>Details
                                                     </a>
+
                                                 </div>
                                             </div>
                                         </div>

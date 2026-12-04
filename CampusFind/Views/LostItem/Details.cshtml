@@ -140,7 +140,7 @@
                                 <div class="fw-semibold text-dark mb-1">
                                     <i class="fa fa-phone cf-text-purple me-1"></i>Contact Phone
                                 </div>
-                                <div class="text-secondary">@item.Phone</div>
+                                <div class="text-secondary">***********</div>
                             </div>
 
                             <div class="col-12 col-sm-6">
@@ -175,7 +175,11 @@
                         <i class="fa fa-user-o me-1 cf-text-purple"></i>
                         @(string.IsNullOrWhiteSpace(item.ReportedUserId) ? "Campus Member" : item.ReportedUserId)
                     </span>
-                    <span>ID #@item.LostItemId</span>
+                    <div>
+                        <a href="@Url.Action("Index", "Payment")" class="bg-success text-white rounded-4 px-3 py-1 border border-0">Get Contact number</a>
+
+
+                    </div>
                 </div>
             </article>
         </div>
@@ -259,7 +263,7 @@
 
                                                 <div class="d-flex justify-content-between align-items-center">
                                                     <span class="small text-secondary">
-                                                        <i class="fa fa-phone text-success me-1"></i>@found.Phone
+                                                        <i class="fa fa-phone text-success me-1"></i>***********
                                                     </span>
 
                                                     <a href="@Url.Action("Details", "FoundItem", new { id = found.FoundItemId })"
