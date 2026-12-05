@@ -1,5 +1,7 @@
 ﻿using CampusFind.Models;
 using CampusFind.Models.ViewModels;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -14,7 +16,22 @@ namespace CampusFind.Controllers
     {
         
         CampusFindDbContext db = new CampusFindDbContext();
+        private object fItems;
         // GET: FoundItem
+
+        public ActionResult FoundItemReport()
+        {
+            ReportDocument rptDoc = new ReportDocument();
+            string reportPath = Server.MapPath("~/Reports/FoundItem.rpt");
+            rptDoc.Load(reportPath);
+            rptDoc.SetDataSource(fItems);
+            Response.Buffer = false;
+            Response.ClearContent();
+            Response.ClearHeaders();
+            Stream stream = rptDoc.ExportToStream(ExportFormatType.PortableDocFormat);
+            stream.Seek(0, SeekOrigin.Begin);
+            return File(stream, "Application/pdf");
+        }
         public ActionResult Index(string search, int? categoryId, int? colorId, DateTime? foundDate)
         {
             var categories = db.Categories.OrderBy(c => c.CategoryName).ToList();
