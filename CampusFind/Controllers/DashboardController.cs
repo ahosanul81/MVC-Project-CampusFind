@@ -9,6 +9,7 @@ namespace CampusFind.Controllers
     public class DashboardController : Controller
     {
         // GET: Dashboard
+        [Authorize(Roles = "Admin")]
         public ActionResult Index()
         {
             

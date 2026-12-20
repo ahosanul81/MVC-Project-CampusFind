@@ -32,6 +32,7 @@ namespace CampusFind.Controllers
             stream.Seek(0, SeekOrigin.Begin);
             return File(stream, "Application/pdf");
         }
+
         public ActionResult Index(string search, int? categoryId, int? colorId, DateTime? foundDate)
         {
             var categories = db.Categories.OrderBy(c => c.CategoryName).ToList();
